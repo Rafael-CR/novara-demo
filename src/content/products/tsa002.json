@@ -1,0 +1,70 @@
+{
+  "sku": "TSA002",
+  "slug": "traje-palazzo-elena",
+  "name": "Traje Palazzo Elena",
+  "shortDescription": "Traje con saco cruzado y pantalón palazzo.",
+  "description": "Saco cruzado de hombro natural y pantalón palazzo de tiro alto. Proporciones amplias, caída impecable.",
+  "category": "trajes-sastre",
+  "collections": [
+    "atelier-esencial",
+    "otono-invierno-2026"
+  ],
+  "price": 10500,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/tsa002-1.webp",
+      "alt": "Traje Palazzo Elena, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/tsa002-2.webp",
+      "alt": "Traje Palazzo Elena, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/tsa002-detail.webp",
+      "alt": "Detalle de tela y acabados de Traje Palazzo Elena",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-arena",
+    "lana-gris"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana fría",
+    "Forro de cupro"
+  ],
+  "features": [
+    "Saco oversize cruzado",
+    "Pantalón palazzo de tiro alto",
+    "Hombros naturales"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "traje",
+    "palazzo",
+    "cruzado",
+    "sastre"
+  ],
+  "featured": false,
+  "isNew": true,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-tsa002",
+  "createdAt": "2026-10-28"
+}

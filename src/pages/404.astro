@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Página no encontrada" noindex>
+  <section class="section">
+    <div class="container empty-state">
+      <Icon name="search" size={48} />
+      <h1 class="empty-state__title">Página no encontrada</h1>
+      <p>La página que buscas no existe o cambió de dirección.</p>
+      <form action={url('/catalogo/')} method="get" role="search" class="search-form notfound__search" data-search-form>
+        <label for="nf-q" class="visually-hidden">Buscar piezas</label>
+        <input id="nf-q" name="q" type="search" placeholder="Buscar piezas" maxlength="80" />
+        <button type="submit" class="btn btn--primary btn--sm">Buscar</button>
+      </form>
+      <div class="empty-state__actions">
+        <a href={url('/')} class="btn btn--outline">Ir al inicio</a>
+        <a href={url('/catalogo/')} class="btn btn--primary">Ver catálogo</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+/** Ventana de simulación de WhatsApp (solo demo). Se llena desde scripts/whatsapp-flow.ts. */
+import Icon from '../ui/Icon.astro';
+import { IS_DEMO } from '../../config/env';
+---
+
+{
+  IS_DEMO && (
+    <dialog id="wa-modal" class="modal" aria-labelledby="wa-modal-title">
+      <div class="modal__head">
+        <span class="wa-badge">
+          <Icon name="whatsapp" size={20} />
+        </span>
+        <h2 id="wa-modal-title" class="modal__title" data-wa-title>
+          Simulación de WhatsApp
+        </h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar">
+          <Icon name="close" />
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="muted" data-wa-intro />
+        <div class="wa-chat">
+          <pre class="wa-bubble" data-wa-message tabindex="0" aria-label="Mensaje que se enviaría" />
+        </div>
+        <p class="small muted">
+          <Icon name="info" size={16} /> Esto es una simulación: no se envía ningún mensaje a un negocio real.
+        </p>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--outline" data-wa-copy>
+          <Icon name="copy" size={18} /> Copiar mensaje
+        </button>
+        <a class="btn btn--wa" data-wa-try target="_blank" rel="noopener noreferrer" hidden>
+          <Icon name="whatsapp" size={18} /> Probar en WhatsApp
+        </a>
+        <div class="modal__extra" data-wa-actions />
+      </div>
+    </dialog>
+  )
+}

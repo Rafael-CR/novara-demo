@@ -1,0 +1,73 @@
+{
+  "sku": "TSA001",
+  "slug": "traje-sastre-valentina",
+  "name": "Traje Sastre Valentina",
+  "shortDescription": "Traje de dos piezas con saco entallado.",
+  "description": "Saco de un botón entallado y pantalón recto con pinzas, en lana fría Super 120s. El traje que se convierte en uniforme.",
+  "category": "trajes-sastre",
+  "collections": [
+    "atelier-esencial"
+  ],
+  "price": 8900,
+  "priceByColor": {
+    "lana-negra": 9800,
+    "lana-arena": 9800
+  },
+  "images": [
+    {
+      "src": "products/tsa001-1.webp",
+      "alt": "Traje Sastre Valentina, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/tsa001-2.webp",
+      "alt": "Traje Sastre Valentina, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/tsa001-detail.webp",
+      "alt": "Detalle de tela y acabados de Traje Sastre Valentina",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-negra",
+    "lana-arena",
+    "lino-marfil"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana fría Super 120s",
+    "Forro de cupro"
+  ],
+  "features": [
+    "Saco de un botón entallado",
+    "Pantalón de pierna recta con pinzas",
+    "Ojales hechos a mano"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "traje",
+    "sastre",
+    "oficina",
+    "dos piezas"
+  ],
+  "featured": true,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-tsa001",
+  "createdAt": "2026-07-02"
+}

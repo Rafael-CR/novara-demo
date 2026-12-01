@@ -1,0 +1,112 @@
+---
+/**
+ * Layout principal: metadatos SEO, componentes globales y scripts compartidos.
+ */
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/pages.css';
+
+import DemoBanner from '../components/layout/DemoBanner.astro';
+import AnnouncementBar from '../components/layout/AnnouncementBar.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import MiniCart from '../components/cart/MiniCart.astro';
+import QuickAdd from '../components/cart/QuickAdd.astro';
+import WhatsAppFab from '../components/layout/WhatsAppFab.astro';
+import WhatsAppModal from '../components/cart/WhatsAppModal.astro';
+import { storeConfig } from '../config/store.config';
+import { IS_DEMO } from '../config/env';
+import { url } from '../lib/url';
+// Precarga de las fuentes principales para reducir el salto de contenido (CLS).
+import interRegular from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import displayFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Imagen para compartir (URL absoluta o ruta interna). */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'product' | 'article';
+  /** Excluir de buscadores aunque sea producción (carrito, pedido, etc.). */
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description = storeConfig.brand.description, image, imageAlt, type = 'website', noindex = false, jsonLd } = Astro.props;
+const brand = storeConfig.brand.name;
+const fullTitle = title === brand ? `${brand} · ${storeConfig.brand.tagline}` : `${title} | ${brand}`;
+const pageTitle = IS_DEMO ? `${fullTitle} (Demo)` : fullTitle;
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image ?? url('/og-default.jpg'), site).href;
+const robots = IS_DEMO || noindex ? 'noindex, nofollow' : 'index, follow';
+const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const packageAttr = String(storeConfig.package);
+---
+
+<!doctype html>
+<html lang={storeConfig.locale} data-package={packageAttr} data-env={IS_DEMO ? 'demo' : 'production'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {!IS_DEMO && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#171717" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={interRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    {!IS_DEMO && <link rel="sitemap" href={url('/sitemap-index.xml')} />}
+
+    <meta property="og:site_name" content={storeConfig.brand.legalName} />
+    <meta property="og:locale" content={storeConfig.locale.replace('-', '_')} />
+    <meta property="og:type" content={type === 'product' ? 'product' : type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    {ldList.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    {
+      IS_DEMO && (
+        <script is:inline>
+          // Aplica el paquete elegido en la demo antes de pintar (evita parpadeo).
+          try {
+            var p = JSON.parse(localStorage.getItem('novara:package'));
+            document.documentElement.dataset.package = p === 2 ? '2' : '1';
+          } catch (e) {
+            document.documentElement.dataset.package = '1';
+          }
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    {IS_DEMO && <DemoBanner />}
+    <AnnouncementBar />
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFab />
+    <MiniCart />
+    <QuickAdd />
+    <WhatsAppModal />
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script>
+      import '../scripts/global';
+    </script>
+  </body>
+</html>

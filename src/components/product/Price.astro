@@ -1,0 +1,30 @@
+---
+import { formatPrice, isOnSale, discountPercent } from '../../lib/price';
+interface Props {
+  price: number;
+  salePrice?: number | null;
+  size?: 'sm' | 'lg';
+  currency?: string;
+  /** Texto antes del precio, ej. "Desde". */
+  prefix?: string;
+}
+const { price, salePrice = null, size = 'sm', currency = 'MXN', prefix } = Astro.props;
+const onSale = isOnSale({ price, salePrice });
+---
+
+<p class:list={['price', `price--${size}`]} data-price>
+  {prefix && <span class="price__prefix">{prefix}</span>}
+  {
+    onSale ? (
+      <>
+        <span class="visually-hidden">Precio de oferta:</span>
+        <span class="price__now price__now--sale">{formatPrice(salePrice!, currency)}</span>
+        <span class="visually-hidden">Precio anterior:</span>
+        <s class="price__old">{formatPrice(price, currency)}</s>
+        <span class="price__off">-{discountPercent({ price, salePrice })}%</span>
+      </>
+    ) : (
+      <span class="price__now">{formatPrice(price, currency)}</span>
+    )
+  }
+</p>

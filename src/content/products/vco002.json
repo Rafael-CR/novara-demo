@@ -1,0 +1,70 @@
+{
+  "sku": "VCO002",
+  "slug": "vestido-alba",
+  "name": "Vestido Alba",
+  "shortDescription": "Vestido ajustado con alforzas horizontales.",
+  "description": "Silueta ajustada con alforzas horizontales hechas a mano y tirantes anchos. Una opción luminosa para boda civil o cóctel.",
+  "category": "vestidos-de-coctel",
+  "collections": [
+    "noche"
+  ],
+  "price": 7400,
+  "salePrice": 6290,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/vco002-1.webp",
+      "alt": "Vestido Alba, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/vco002-2.webp",
+      "alt": "Vestido Alba, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/vco002-detail.webp",
+      "alt": "Detalle de tela y acabados de Vestido Alba",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "crepe-marfil",
+    "crepe-negro"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Crepé de lana y seda",
+    "Forro de seda"
+  ],
+  "features": [
+    "Silueta ajustada",
+    "Tirantes anchos",
+    "Detalle de alforzas horizontales"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "cóctel",
+    "ajustado",
+    "civil",
+    "marfil"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-vco002",
+  "createdAt": "2026-06-10"
+}

@@ -1,0 +1,72 @@
+{
+  "sku": "BLZ001",
+  "slug": "blazer-doble-botonadura",
+  "name": "Blazer Doble Botonadura",
+  "shortDescription": "Blazer cruzado con solapa de pico.",
+  "description": "Blazer cruzado de seis botones de cuerno, entallado y con solapa de pico. Construcción semi-entretelada.",
+  "category": "blazers",
+  "collections": [
+    "atelier-esencial"
+  ],
+  "price": 5900,
+  "priceByColor": {
+    "lana-camel": 6200
+  },
+  "images": [
+    {
+      "src": "products/blz001-1.webp",
+      "alt": "Blazer Doble Botonadura, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/blz001-2.webp",
+      "alt": "Blazer Doble Botonadura, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/blz001-detail.webp",
+      "alt": "Detalle de tela y acabados de Blazer Doble Botonadura",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-negra",
+    "lana-camel"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana fría",
+    "Forro de cupro",
+    "Botones de cuerno"
+  ],
+  "features": [
+    "Cruzado de seis botones",
+    "Solapa de pico",
+    "Bolsillos con cartera"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "blazer",
+    "saco",
+    "cruzado",
+    "oficina"
+  ],
+  "featured": true,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-blz001",
+  "createdAt": "2026-06-25"
+}

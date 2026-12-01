@@ -1,0 +1,68 @@
+{
+  "sku": "ABR002",
+  "slug": "abrigo-principe-de-gales",
+  "name": "Abrigo Príncipe de Gales",
+  "shortDescription": "Abrigo oversize en lana príncipe de Gales.",
+  "description": "Abrigo de silueta amplia en lana de cuadros príncipe de Gales, con hombro caído y botones ocultos.",
+  "category": "abrigos",
+  "collections": [
+    "otono-invierno-2026"
+  ],
+  "price": 9400,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/abr002-1.webp",
+      "alt": "Abrigo Príncipe de Gales, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/abr002-2.webp",
+      "alt": "Abrigo Príncipe de Gales, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/abr002-detail.webp",
+      "alt": "Detalle de tela y acabados de Abrigo Príncipe de Gales",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-cuadros"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana príncipe de Gales",
+    "Forro de seda"
+  ],
+  "features": [
+    "Silueta oversize",
+    "Hombro caído",
+    "Cierre con botones ocultos"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "abrigo",
+    "cuadros",
+    "príncipe de gales",
+    "oversize"
+  ],
+  "featured": false,
+  "isNew": true,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-abr002",
+  "createdAt": "2026-11-20"
+}

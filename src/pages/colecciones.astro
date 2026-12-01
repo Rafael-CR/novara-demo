@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ImageTiles from '../components/home/ImageTiles.astro';
+import { getCollections } from '../lib/catalog';
+import { collectionUrl } from '../lib/url';
+
+const collections = await getCollections();
+---
+
+<BaseLayout title="Colecciones" description="Descubre nuestras colecciones: Noche, Atelier Esencial y Otoño–Invierno 2026.">
+  <PageHeader eyebrow="Nuevas colecciones" title="Colecciones" text="Propuestas completas para combinar de pies a cabeza." crumbs={[{ label: 'Colecciones' }]} />
+  <section class="section section--tight">
+    <div class="container">
+      <ImageTiles variant="landscape" items={collections.map((c) => ({ href: collectionUrl(c.id), title: c.data.name, text: c.data.description, image: c.data.image }))} />
+    </div>
+  </section>
+</BaseLayout>

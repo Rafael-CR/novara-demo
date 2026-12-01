@@ -1,0 +1,46 @@
+---
+/**
+ * Páginas exclusivas de la demo. En producción getStaticPaths no devuelve rutas,
+ * así que la página de pago simulado NO existe en la tienda oficial.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { IS_DEMO } from '../config/env';
+import { storeConfig } from '../config/store.config';
+import { url } from '../lib/url';
+
+export function getStaticPaths() {
+  return IS_DEMO ? [{ params: { demoPage: 'pago-simulado' } }] : [];
+}
+const providerName = storeConfig.paymentProvider === 'stripe' ? 'Stripe' : storeConfig.paymentProvider === 'mercadopago' ? 'Mercado Pago' : 'el proveedor de pagos';
+---
+
+<BaseLayout title="Pago simulado" description="Simulación de pago en plataforma externa." noindex>
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="paysim" data-paysim>
+        <div class="paysim__head">
+          <p class="paysim__badge"><Icon name="lock" size={16} /> Plataforma de pago externa · SIMULACIÓN</p>
+          <h1 class="paysim__title">{storeConfig.pricing.depositPercent != null ? 'Pago de anticipo simulado' : 'Pago simulado'}</h1>
+          <p class="muted">
+            En la tienda real, este paso ocurre en el sitio de {providerName}, fuera de la tienda. Aquí solo se simula: <strong>no se solicitan ni procesan datos bancarios</strong>.
+          </p>
+        </div>
+        <div class="paysim__body" data-paysim-body>
+          <div class="skeleton-list"><div class="skeleton"></div></div>
+        </div>
+        <div class="paysim__actions" data-paysim-actions hidden>
+          <button type="button" class="btn btn--primary btn--block" data-pay-approve><Icon name="check" size={18} /> Simular pago aprobado</button>
+          <button type="button" class="btn btn--outline btn--block" data-pay-reject>Simular pago rechazado</button>
+          <a href={url('/carrito/')} class="btn btn--link btn--block" data-pay-cancel>Cancelar y volver al atelier</a>
+        </div>
+        <p class="small muted paysim__note">
+          <Icon name="info" size={16} /> Con links de pago reales el importe es fijo y lo define el atelier. Al volver al sitio, la pieza no se considera apartada hasta que el atelier verifica el pago en su panel.
+        </p>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/paysim';
+  </script>
+</BaseLayout>

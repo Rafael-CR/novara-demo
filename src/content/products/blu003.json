@@ -1,0 +1,68 @@
+{
+  "sku": "BLU003",
+  "slug": "camisa-larga-algodon",
+  "name": "Camisa Larga de Algodón Egipcio",
+  "shortDescription": "Camisa larga en algodón egipcio.",
+  "description": "Camisa larga de algodón egipcio, para llevar abierta, con cinturón o como vestido camisero.",
+  "category": "blusas",
+  "collections": [
+    "atelier-esencial"
+  ],
+  "price": 2700,
+  "salePrice": 2290,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/blu003-1.webp",
+      "alt": "Camisa Larga de Algodón Egipcio, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/blu003-2.webp",
+      "alt": "Camisa Larga de Algodón Egipcio, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/blu003-detail.webp",
+      "alt": "Detalle de tela y acabados de Camisa Larga de Algodón Egipcio",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "algodon-blanco"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Algodón egipcio de 120 hilos"
+  ],
+  "features": [
+    "Largo a medio muslo",
+    "Cuello camisero",
+    "Úsala como vestido o con cinturón"
+  ],
+  "care": [
+    "Lavar a mano en agua fría",
+    "Planchar a temperatura media",
+    "Secar a la sombra"
+  ],
+  "tags": [
+    "camisa",
+    "algodón",
+    "blanca",
+    "vestido camisero"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-blu003",
+  "createdAt": "2026-03-12"
+}

@@ -1,0 +1,28 @@
+---
+import Icon from '../ui/Icon.astro';
+import { url } from '../../lib/url';
+import { storeConfig } from '../../config/store.config';
+const L = storeConfig.labels;
+---
+
+<dialog id="minicart" class="drawer drawer--right" aria-labelledby="minicart-title">
+  <div class="drawer__head">
+    <h2 id="minicart-title" class="drawer__title">{L.cart}</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar"><Icon name="close" /></button>
+  </div>
+  <div class="drawer__body" data-minicart-body>
+    <div class="skeleton-list" aria-label="Cargando">
+      <div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+  <div class="drawer__foot" data-minicart-foot hidden>
+    <div class="mini-total">
+      <span>Total estimado (<span data-minicart-count></span>)</span>
+      <strong data-minicart-total></strong>
+    </div>
+    <p class="muted small">Presupuesto final confirmado en tu cita.</p>
+    <a class="btn btn--primary btn--block" href={url('/pedido/')}>{L.checkout}</a>
+    <a class="btn btn--outline btn--block" href={url('/carrito/')}>Ver {L.cart.toLowerCase()}</a>
+    <button type="button" class="btn btn--link btn--block" data-close-dialog>Seguir explorando</button>
+  </div>
+</dialog>

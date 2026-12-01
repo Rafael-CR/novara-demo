@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { url } from '../lib/url';
+import { storeConfig } from '../config/store.config';
+import { IS_DEMO } from '../config/env';
+---
+
+<BaseLayout title="Gracias" description="Confirmación de tu solicitud." noindex>
+  <section class="section">
+    <div class="container container--narrow thanks" data-thanks>
+      <span class="thanks__icon"><Icon name="check" size={40} /></span>
+
+      <div data-thanks-variant="whatsapp">
+        <h1 class="page-header__title">¡Solicitud enviada!</h1>
+        <p class="page-header__text">
+          {IS_DEMO ? 'Simulación finalizada. ' : ''}Tu solicitud llegó por WhatsApp a {storeConfig.brand.legalName}. Estos son los siguientes pasos:
+        </p>
+        <ol class="thanks__steps">
+          <li>Te confirmamos el presupuesto y la fecha de tu cita.</li>
+          <li>En la cita tomamos tus medidas y definimos los detalles de diseño.</li>
+          <li class="pkg-1-only">Acordamos contigo la forma de pago e iniciamos la confección.</li>
+          <li class="pkg-2-only">Te enviamos un link de pago seguro para el anticipo e iniciamos la confección.</li>
+          <li>Hacemos las pruebas de ajuste y te entregamos tu pieza.</li>
+        </ol>
+        <div class="thanks__cart" data-thanks-cart hidden>
+          <p class="small muted">¿Ya enviaste tu solicitud? Puedes vaciar tu selección para empezar una nueva.</p>
+          <button type="button" class="btn btn--outline btn--sm" data-thanks-clear>Vaciar selección</button>
+        </div>
+      </div>
+
+      <div data-thanks-variant="cita" hidden>
+        <h1 class="page-header__title">¡Cita solicitada!</h1>
+        <p class="page-header__text">
+          {IS_DEMO ? 'Simulación finalizada. ' : ''}Te confirmaremos por WhatsApp la fecha y hora de tu cita.
+        </p>
+      </div>
+
+      <div data-thanks-variant="pago" hidden>
+        <h1 class="page-header__title">{IS_DEMO ? 'Anticipo simulado completado' : 'Gracias, recibimos tu anticipo'}</h1>
+        <p class="page-header__text">
+          {IS_DEMO ? 'Simulación de compra finalizada. ' : ''}Referencia: <strong data-thanks-ref>—</strong>
+        </p>
+        <div class="alert">
+          <Icon name="info" size={20} />
+          <p>
+            Tu pieza quedará apartada cuando {storeConfig.brand.legalName} verifique el pago en su plataforma. Regresar a esta página no confirma el pago automáticamente. Te contactaremos por
+            WhatsApp para agendar tu cita de medidas. El saldo se liquida en la entrega.
+          </p>
+        </div>
+      </div>
+
+      <div class="thanks__actions">
+        <a href={url('/catalogo/')} class="btn btn--primary">Seguir comprando</a>
+        <a href={url('/')} class="btn btn--outline">Ir al inicio</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { cart, cartStore } from '../scripts/runtime';
+    const params = new URLSearchParams(location.search);
+    const t = params.get('tipo');
+    const tipo = t === 'pago' || t === 'cita' ? t : 'whatsapp';
+    document.querySelectorAll<HTMLElement>('[data-thanks-variant]').forEach((el) => (el.hidden = el.dataset.thanksVariant !== tipo));
+    const ref = (params.get('ref') ?? '').replace(/[^A-Z0-9-]/gi, '').slice(0, 24);
+    const refEl = document.querySelector('[data-thanks-ref]');
+    if (refEl && ref) refEl.textContent = ref;
+    const cartBox = document.querySelector<HTMLElement>('[data-thanks-cart]');
+    if (cartBox && tipo === 'whatsapp' && cartStore.get().length) {
+      cartBox.hidden = false;
+      cartBox.querySelector('[data-thanks-clear]')!.addEventListener('click', () => {
+        cart.clear();
+        cartBox.hidden = true;
+      });
+    }
+  </script>
+</BaseLayout>

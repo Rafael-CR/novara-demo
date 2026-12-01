@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Nueva colección",
+  "title": "Colección Noche",
+  "text": "Vestidos de gala en satén, crepé y terciopelo para tus eventos más especiales.",
+  "cta": {
+    "label": "Ver colección",
+    "href": "/coleccion/noche/"
+  },
+  "image": "banners/02-noche.webp",
+  "imageAlt": "Novia con vestido sirena de satén y encaje en un salón iluminado",
+  "order": 2,
+  "focus": 52
+}

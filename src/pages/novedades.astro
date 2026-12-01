@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ProductListing from '../components/product/ProductListing.astro';
+import { getProducts } from '../lib/catalog';
+
+const products = (await getProducts()).filter((p) => p.data.isNew);
+---
+
+<BaseLayout title="Novedades" description="Las piezas más recientes del atelier.">
+  <PageHeader eyebrow="Recién llegados" title="Novedades" text="Lo más reciente que salió de nuestro taller." crumbs={[{ label: 'Novedades' }]} />
+  <section class="section section--tight">
+    <div class="container">
+      <ProductListing products={products} emptyText="Por ahora no hay novedades con esos filtros." />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,69 @@
+{
+  "sku": "ABR001",
+  "slug": "abrigo-camel-lana",
+  "name": "Abrigo Camel de Lana",
+  "shortDescription": "Abrigo de lana y cachemira en camel.",
+  "description": "Abrigo atemporal en lana con 10% cachemira, solapa amplia y bolsillos de parche. Hecho para durar décadas.",
+  "category": "abrigos",
+  "collections": [
+    "otono-invierno-2026"
+  ],
+  "price": 8900,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/abr001-1.webp",
+      "alt": "Abrigo Camel de Lana, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/abr001-2.webp",
+      "alt": "Abrigo Camel de Lana, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/abr001-detail.webp",
+      "alt": "Detalle de tela y acabados de Abrigo Camel de Lana",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-camel",
+    "lana-arena"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana y cachemira 90/10",
+    "Forro de cupro"
+  ],
+  "features": [
+    "Solapa amplia",
+    "Largo a la rodilla",
+    "Bolsillos de parche"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "abrigo",
+    "camel",
+    "lana",
+    "invierno"
+  ],
+  "featured": true,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-abr001",
+  "createdAt": "2026-10-10"
+}

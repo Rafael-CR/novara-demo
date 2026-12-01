@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/home/HeroSlider.astro';
+import ImageTiles from '../components/home/ImageTiles.astro';
+import Benefits from '../components/home/Benefits.astro';
+import ProductGrid from '../components/product/ProductGrid.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getProducts, getCategories, getCollections, getProductsLite } from '../lib/catalog';
+import { getEntry } from 'astro:content';
+import { isSoldOut } from '../lib/availability';
+import { isOnSale, discountPercent } from '../lib/price';
+import { url, categoryUrl, collectionUrl } from '../lib/url';
+import { storeConfig } from '../config/store.config';
+
+const N = storeConfig.catalog.homeSectionSize;
+const products = await getProducts();
+const lites = new Map((await getProductsLite()).map((l) => [l.id, l]));
+const available = products.filter((p) => !isSoldOut(lites.get(p.id)!));
+const newest = available.filter((p) => p.data.isNew).slice(0, N);
+const featured = available.filter((p) => p.data.featured).slice(0, N);
+const onSale = available
+  .filter((p) => isOnSale(p.data))
+  .sort((a, b) => discountPercent(b.data) - discountPercent(a.data))
+  .slice(0, N);
+const categories = await getCategories();
+const process = (await getEntry('pages', 'proceso'))?.data.steps ?? [];
+const collections = await getCollections();
+
+const site = Astro.site ?? new URL('http://localhost');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  slogan: storeConfig.brand.tagline,
+  name: storeConfig.brand.legalName,
+  description: storeConfig.brand.description,
+  url: new URL(url('/'), site).href,
+  email: storeConfig.contact.email,
+  telephone: storeConfig.contact.phone,
+  priceRange: '$$',
+  currenciesAccepted: storeConfig.currency,
+  sameAs: storeConfig.social.map((s) => s.url),
+};
+---
+
+<BaseLayout title={storeConfig.brand.name} jsonLd={jsonLd}>
+  <HeroSlider />
+
+  <section class="section" aria-labelledby="h-categorias">
+    <div class="container">
+      <SectionHeading id="h-categorias" eyebrow="Categorías" title="Piezas a tu medida" link={{ href: url('/categorias/'), label: 'Ver todas' }} />
+      <ImageTiles items={categories.map((c) => ({ href: categoryUrl(c.id), title: c.data.name, image: c.data.image }))} />
+    </div>
+  </section>
+
+  {
+    newest.length > 0 && (
+      <section class="section section--alt" aria-labelledby="h-nuevos">
+        <div class="container">
+          <SectionHeading id="h-nuevos" eyebrow="Recién salidas del taller" title="Novedades del atelier" link={{ href: url('/novedades/'), label: 'Ver novedades' }} />
+          <ProductGrid products={newest} variant="row" />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="h-colecciones">
+    <div class="container">
+      <SectionHeading id="h-colecciones" eyebrow="Colecciones" title="Para cada ocasión" link={{ href: url('/colecciones/'), label: 'Todas las colecciones' }} />
+      <ImageTiles
+        variant="landscape"
+        items={collections.map((c) => ({ href: collectionUrl(c.id), title: c.data.name, text: c.data.description, image: c.data.image }))}
+      />
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="section section--alt" aria-labelledby="h-destacados">
+        <div class="container">
+          <SectionHeading id="h-destacados" eyebrow="Selección del atelier" title="Piezas destacadas" link={{ href: url('/catalogo/'), label: 'Ver catálogo' }} />
+          <ProductGrid products={featured} variant="row" />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    onSale.length > 0 && (
+      <section class="section promo-band" aria-labelledby="h-ofertas">
+        <div class="container">
+          <SectionHeading id="h-ofertas" eyebrow="Por tiempo limitado" title="Piezas de muestrario" text="Diseños de temporada con precio especial, también confeccionados a tu medida." link={{ href: url('/ofertas/'), label: 'Ver todas las ofertas' }} />
+          <ProductGrid products={onSale} variant="row" />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    process.length > 0 && (
+      <section class="section section--alt" aria-labelledby="h-proceso">
+        <div class="container">
+          <SectionHeading id="h-proceso" eyebrow="Cómo trabajamos" title="De la primera cita a la entrega" text={storeConfig.leadTime ?? undefined} link={{ href: url('/proceso/'), label: 'Conoce el proceso' }} />
+          <ol class="process process--compact" role="list">
+            {process.map((s, i) => (
+              <li class="process__step">
+                <span class="process__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="process__title">{s.title}</h3>
+                <p class="muted">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <Benefits />
+
+  {
+    storeConfig.appointments && (
+      <section class="section cta-dark" aria-labelledby="h-cta">
+        <div class="container cta-band">
+          <div>
+            <p class="eyebrow">Primera asesoría sin costo</p>
+            <h2 id="h-cta" class="section-head__title">Diseñemos tu próxima pieza</h2>
+            <p>En el atelier, a domicilio en CDMX o por videollamada.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a href={url('/cita/')} class="btn btn--light">Agenda tu cita</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section social-band" aria-labelledby="h-social">
+    <div class="container social-band__inner">
+      <div>
+        <p class="eyebrow">Comunidad</p>
+        <h2 id="h-social" class="section-head__title">Síguenos en redes</h2>
+        <p class="muted">Nuevos lanzamientos, ideas para combinar y promociones exclusivas.</p>
+      </div>
+      <ul class="social-band__list" role="list">
+        {
+          storeConfig.social.map((s) => (
+            <li>
+              <a href={s.url} class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+                <Icon name={s.icon} size={18} /> {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

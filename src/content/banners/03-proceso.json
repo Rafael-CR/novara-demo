@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Cómo trabajamos",
+  "title": "De la primera cita a la entrega",
+  "text": "Asesoría, toma de medidas, pruebas de ajuste y entrega en 3 a 6 semanas.",
+  "cta": {
+    "label": "Conoce el proceso",
+    "href": "/proceso/"
+  },
+  "image": "banners/03-proceso.webp",
+  "imageAlt": "Diseñadoras del atelier revisando bocetos junto a un maniquí",
+  "order": 3,
+  "focus": 75
+}

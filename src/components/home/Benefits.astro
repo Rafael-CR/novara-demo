@@ -1,0 +1,21 @@
+---
+import Icon from '../ui/Icon.astro';
+import { storeConfig } from '../../config/store.config';
+---
+
+<section class="section section--alt benefits" aria-labelledby="benefits-title">
+  <div class="container">
+    <h2 id="benefits-title" class="visually-hidden">Beneficios de comprar con nosotros</h2>
+    <ul class="benefits__list" role="list">
+      {
+        storeConfig.benefits.map((b) => (
+          <li class="benefit">
+            <Icon name={b.icon} size={30} />
+            <h3 class="benefit__title">{b.title}</h3>
+            <p class="benefit__text">{b.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

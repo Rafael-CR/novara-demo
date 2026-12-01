@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import AppointmentFields from '../components/cart/AppointmentFields.astro';
+import { storeConfig } from '../config/store.config';
+import { IS_DEMO } from '../config/env';
+import { url } from '../lib/url';
+
+const { contact } = storeConfig;
+---
+
+<BaseLayout title="Agenda tu cita" description={`Agenda tu cita de asesoría, toma de medidas o prueba en ${storeConfig.brand.legalName}.`}>
+  <PageHeader
+    eyebrow={storeConfig.brand.legalName}
+    title="Agenda tu cita"
+    text="Asesoría de diseño, toma de medidas o prueba de ajuste, en el atelier, a domicilio en CDMX o por videollamada."
+    crumbs={[{ label: 'Agenda tu cita' }]}
+  />
+  <section class="section">
+    <div class="container checkout">
+      <form class="checkout__form" data-appointment-form novalidate>
+        <AppointmentFields idPrefix="a" />
+        <p class="field__error" data-form-error hidden></p>
+        <button type="submit" class="btn btn--wa">
+          <Icon name="whatsapp" size={20} /> Solicitar cita por WhatsApp
+        </button>
+        {
+          IS_DEMO && (
+            <p class="small muted">
+              <Icon name="info" size={16} /> Demostración: el mensaje se muestra en una ventana de simulación.
+            </p>
+          )
+        }
+      </form>
+      <aside class="summary-card" aria-labelledby="cita-info">
+        <h2 id="cita-info" class="summary-card__title">Antes de tu cita</h2>
+        <ul class="highlights" role="list">
+          <li><Icon name="clock" size={20} /><span>Las citas duran entre 45 y 90 minutos.</span></li>
+          <li><Icon name="ruler" size={20} /><span>Para la toma de medidas, usa ropa ligera y el calzado que usarás en tu evento.</span></li>
+          <li><Icon name="star" size={20} /><span>Trae referencias o fotos de lo que imaginas: nos ayudan a diseñar contigo.</span></li>
+        </ul>
+        <p class="small muted">Horarios del atelier:</p>
+        <ul role="list" class="small">{contact.hours.map((h) => <li>{h.days}: {h.time}</li>)}</ul>
+        <a href={url('/proceso/')} class="btn btn--link">Conoce el proceso completo</a>
+      </aside>
+    </div>
+  </section>
+  <script>
+    import { sendWhatsApp } from '../scripts/whatsapp-flow';
+    import { setupAppointmentForm, readAppointment } from '../scripts/appointment';
+    import { buildOrderMessage } from '../lib/whatsapp';
+    import { storeConfig } from '../config/store.config';
+    import { url } from '../lib/url';
+
+    const form = document.querySelector<HTMLFormElement>('[data-appointment-form]');
+    if (form) {
+      setupAppointmentForm(form);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const details = readAppointment(form, form.querySelector('[data-form-error]'));
+        if (!details) return;
+        const text = buildOrderMessage([], 0, {
+          storeName: storeConfig.brand.legalName,
+          greeting: 'Hola, me gustaría agendar una cita en {store}:',
+          closing: '¿Podrían confirmarme disponibilidad?',
+          details,
+        });
+        sendWhatsApp(text, {
+          title: 'Solicitud de cita (simulación de WhatsApp)',
+          intro: 'En el atelier real este mensaje llega por WhatsApp y te confirman fecha y hora.',
+          afterSendHref: url('/gracias/?tipo=cita'),
+          actions: [{ label: 'Simular cita solicitada', href: url('/gracias/?tipo=cita'), primary: true }],
+        });
+      });
+    }
+  </script>
+</BaseLayout>

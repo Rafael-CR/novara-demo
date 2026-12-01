@@ -1,0 +1,69 @@
+{
+  "sku": "VCO003",
+  "slug": "vestido-noa",
+  "name": "Vestido Noa",
+  "shortDescription": "Vestido línea A en tafeta con lazo removible.",
+  "description": "Tafeta de seda con falda en línea A y escote barco. El lazo de la cintura es removible para dos looks en una pieza.",
+  "category": "vestidos-de-coctel",
+  "collections": [
+    "noche"
+  ],
+  "price": 7900,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/vco003-1.webp",
+      "alt": "Vestido Noa, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/vco003-2.webp",
+      "alt": "Vestido Noa, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/vco003-detail.webp",
+      "alt": "Detalle de tela y acabados de Vestido Noa",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "tafeta-azul",
+    "saten-negro"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Tafeta de seda",
+    "Crinolina ligera"
+  ],
+  "features": [
+    "Falda línea A con volumen",
+    "Escote barco",
+    "Lazo removible en la cintura"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "cóctel",
+    "tafeta",
+    "graduación",
+    "fiesta"
+  ],
+  "featured": false,
+  "isNew": true,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-vco003",
+  "createdAt": "2026-11-12"
+}

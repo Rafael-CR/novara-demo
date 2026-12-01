@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import ProductListing from '../../components/product/ProductListing.astro';
+import { getCategories, getProducts, type Category } from '../../lib/catalog';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getCategories()).map((category) => ({ params: { slug: category.id }, props: { category } }));
+}
+const { category } = Astro.props as { category: Category };
+const products = (await getProducts()).filter((p) => p.data.category.id === category.id);
+---
+
+<BaseLayout title={category.data.name} description={`${category.data.name}: ${category.data.description}`}>
+  <PageHeader
+    eyebrow="Categoría"
+    title={category.data.name}
+    text={category.data.description}
+    crumbs={[{ label: 'Categorías', href: url('/categorias/') }, { label: category.data.name }]}
+  />
+  <section class="section section--tight">
+    <div class="container">
+      <ProductListing products={products} hideCategoryFilter />
+    </div>
+  </section>
+</BaseLayout>

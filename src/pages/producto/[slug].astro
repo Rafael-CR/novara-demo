@@ -1,0 +1,421 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Price from '../../components/product/Price.astro';
+import ProductGrid from '../../components/product/ProductGrid.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { getEntry } from 'astro:content';
+import { getProducts, toLite, getSizeGuide, relatedProducts, getCollections, type Product } from '../../lib/catalog';
+import { resolveImage } from '../../lib/images';
+import { isSoldOut, isVariantAvailable } from '../../lib/availability';
+import { fromPrice, variantPrice, isOnSale } from '../../lib/price';
+import { url, categoryUrl, collectionUrl } from '../../lib/url';
+import { features, renderPaymentLinks } from '../../lib/features';
+import { storeConfig } from '../../config/store.config';
+import { IS_DEMO } from '../../config/env';
+
+export async function getStaticPaths() {
+  return (await getProducts()).map((product) => ({ params: { slug: product.data.slug }, props: { product } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const d = product.data;
+const lite = await toLite(product);
+const category = await getEntry(d.category);
+const allCollections = await getCollections();
+const collections = allCollections.filter((c) => d.collections.some((pc) => pc.id === c.id));
+const sizeGuide = features.sizeGuide ? await getSizeGuide(product) : undefined;
+const related = await relatedProducts(product, 4);
+const soldOut = isSoldOut(lite);
+const singleColor = lite.colors.length === 1 ? lite.colors[0]!.id : null;
+const singleSize = lite.sizes.length === 1 ? lite.sizes[0]! : null;
+const hasPaymentLink = Boolean(lite.paymentLink || Object.keys(lite.variantPaymentLinks).length);
+const defaultColor = singleColor ?? lite.colors.find((c) => lite.sizes.some((s) => isVariantAvailable(lite, c.id, s)))?.id ?? lite.colors[0]!.id;
+
+// Galería: imágenes optimizadas + versión grande para ampliar.
+const gallery = await Promise.all(
+  d.images.map(async (img, i) => {
+    const meta = resolveImage(img.src);
+    const zoom = await getImage({ src: meta, width: 1400, format: 'webp', quality: 82 });
+    const thumb = await getImage({ src: meta, width: 160, format: 'webp', quality: 70 });
+    return { ...img, meta, zoom: zoom.src, thumb: thumb.src, index: i };
+  }),
+);
+const firstIndex = Math.max(0, gallery.findIndex((g) => !g.color || g.color === defaultColor));
+const L = storeConfig.labels;
+const isFrom = storeConfig.pricing.mode === 'from';
+const fp = fromPrice(lite);
+const onSale = isOnSale(lite);
+const deposit = storeConfig.pricing.depositPercent;
+// Precio de la tela preseleccionada (se actualiza en el navegador al cambiar de tela).
+const selPrice = variantPrice(lite, defaultColor);
+
+const site = Astro.site ?? new URL('http://localhost');
+const pageUrl = new URL(lite.url, site).href;
+const ogImage = (await getImage({ src: gallery[firstIndex]!.meta, width: 1200, format: 'jpeg', quality: 80 })).src;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: d.name,
+  sku: d.sku,
+  description: d.description,
+  image: gallery.map((g) => new URL(g.zoom, site).href),
+  brand: { '@type': 'Brand', name: storeConfig.brand.name },
+  category: category?.data.name,
+  color: lite.colors.map((c) => c.name).join(', '),
+  material: d.materials.join(', '),
+  offers: {
+    '@type': 'Offer',
+    url: pageUrl,
+    priceCurrency: d.currency,
+    price: fp.current,
+    availability: soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@type': 'Organization', name: storeConfig.brand.legalName },
+  },
+};
+---
+
+<BaseLayout title={d.name} description={`${d.shortDescription} ${category?.data.name ?? ''} ${storeConfig.brand.name}.`} image={ogImage} imageAlt={gallery[firstIndex]!.alt} type="product" jsonLd={jsonLd}>
+  <script type="application/json" id="pdp-data" set:html={JSON.stringify({ ...lite, hasPaymentLink })} />
+  <div class="container pdp-crumbs">
+    <Breadcrumbs items={[{ label: category?.data.name ?? 'Catálogo', href: categoryUrl(d.category.id) }, { label: d.name }]} />
+  </div>
+
+  <article class="container pdp" data-pdp>
+    <!-- Galería -->
+    <section class="gallery" aria-label="Galería de imágenes" data-gallery>
+      <div class="gallery__main">
+        {
+          gallery.map((g) => (
+            <figure class:list={['gallery__slide', { 'is-active': g.index === firstIndex }]} data-slide={g.index} data-color={g.color ?? ''} hidden={g.index !== firstIndex}>
+              <button type="button" class="gallery__zoom-btn" data-zoom={g.zoom} data-zoom-alt={g.alt} aria-label={`Ampliar imagen: ${g.alt}`}>
+                <Image
+                  src={g.meta}
+                  alt={g.alt}
+                  widths={[480, 720, 960, 1200]}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  loading={g.index === firstIndex ? 'eager' : 'lazy'}
+                  fetchpriority={g.index === firstIndex ? 'high' : 'auto'}
+                  class="gallery__img"
+                  quality={80}
+                />
+                <span class="gallery__zoom-hint">
+                  <Icon name="zoom" size={20} />
+                </span>
+              </button>
+            </figure>
+          ))
+        }
+        <button type="button" class="icon-btn gallery__nav gallery__nav--prev" data-gallery-prev aria-label="Imagen anterior"><Icon name="chevron-left" /></button>
+        <button type="button" class="icon-btn gallery__nav gallery__nav--next" data-gallery-next aria-label="Imagen siguiente"><Icon name="chevron-right" /></button>
+        <p class="gallery__counter" aria-live="polite" data-gallery-counter></p>
+      </div>
+      <ul class="gallery__thumbs" role="list" aria-label="Miniaturas">
+        {
+          gallery.map((g) => (
+            <li data-thumb-item={g.index} data-color={g.color ?? ''} hidden={!!g.color && g.color !== defaultColor}>
+              <button type="button" class="gallery__thumb" data-thumb={g.index} aria-label={`Ver ${g.alt}`} aria-current={g.index === firstIndex ? 'true' : undefined}>
+                <img src={g.thumb} alt="" width="80" height="100" loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Información -->
+    <section class="pdp__info" aria-labelledby="pdp-title">
+      <div class="pdp__badges">
+        {soldOut && <span class="tag tag--soldout">Agotado</span>}
+        {!soldOut && d.isNew && <span class="tag tag--new">Nuevo</span>}
+        {!soldOut && d.salePrice && <span class="tag tag--sale">Oferta</span>}
+      </div>
+      <p class="card__cat">
+        <a href={categoryUrl(d.category.id)}>{category?.data.name}</a>
+      </p>
+      <h1 id="pdp-title" class="pdp__title">{d.name}</h1>
+      <p class="pdp__sku">Código: <span>{d.sku}</span></p>
+      <div data-pdp-price>
+        <Price price={selPrice.regular} salePrice={onSale ? selPrice.current : null} size="lg" currency={d.currency} prefix={isFrom ? 'Desde' : undefined} />
+      </div>
+      {isFrom && <p class="small muted pdp__price-note">Precio de referencia en la {L.color.toLowerCase()} seleccionada. El presupuesto final se confirma en tu cita.</p>}
+      <p class="pdp__short">{d.shortDescription}</p>
+
+      <form class="pdp__form" data-pdp-form novalidate>
+        <fieldset class="opt-group" data-color-group>
+          <legend class="opt-group__label">{L.color}: <strong data-color-label>{lite.colors.find((c) => c.id === defaultColor)?.name}</strong></legend>
+          <div class="color-picker">
+            {
+              lite.colors.map((c) => (
+                <label class="color-pick" title={c.name}>
+                  <input type="radio" name="color" value={c.id} checked={c.id === defaultColor} />
+                  <span class="swatch swatch--xl" style={`--swatch:${c.hex}`} />
+                  <span class="visually-hidden">{c.name}</span>
+                </label>
+              ))
+            }
+          </div>
+          <p class="field__error" data-error="color" hidden>Selecciona {L.color === 'Color' ? 'un color' : `una ${L.color.toLowerCase()}`}.</p>
+        </fieldset>
+
+        <fieldset class="opt-group" data-size-group>
+          <legend class="opt-group__label">{L.size}: <strong data-size-label>{singleSize ?? ''}</strong></legend>
+          {
+            sizeGuide && (
+              <button type="button" class="btn btn--link pdp__guide-btn" data-open-dialog="size-guide">
+                <Icon name="ruler" size={18} /> {L.sizeGuide}
+              </button>
+            )
+          }
+          <div class="size-picker">
+            {
+              lite.sizes.map((s) => (
+                <label class="size-pick" data-size={s}>
+                  <input type="radio" name="size" value={s} checked={s === singleSize} />
+                  <span>{s}</span>
+                </label>
+              ))
+            }
+          </div>
+          <p class="field__error" data-error="size" hidden>Selecciona {L.size === 'Talla' ? 'una talla' : `una opción de ${L.size.toLowerCase()}`}.</p>
+        </fieldset>
+
+        <p class="pdp__stock" data-stock aria-live="polite"></p>
+
+        <div class="opt-group">
+          <label for="pdp-qty" class="opt-group__label">Cantidad</label>
+          <div class="qty">
+            <button type="button" class="qty__btn" data-qty-step="-1" aria-label="Disminuir cantidad"><Icon name="minus" size={16} /></button>
+            <input id="pdp-qty" class="qty__input" type="number" name="qty" value="1" min="1" max={storeConfig.cart.maxQtyPerLine} inputmode="numeric" />
+            <button type="button" class="qty__btn" data-qty-step="1" aria-label="Aumentar cantidad"><Icon name="plus" size={16} /></button>
+          </div>
+        </div>
+
+        <div class="pdp__actions">
+          <button type="submit" class="btn btn--primary btn--block" data-add-to-cart>
+            <Icon name="bag" size={18} /> <span data-add-label>{L.addToCart}</span>
+          </button>
+          <button type="button" class="btn btn--accent btn--block" data-buy-now>{L.buyNow}</button>
+          <p class="pdp__buy-hint small muted pkg-1-only">
+            <Icon name="whatsapp" size={16} /> «{L.buyNow}» prepara tu solicitud para enviarla por WhatsApp y agendar tu cita.
+          </p>
+          {
+            renderPaymentLinks && (
+              <p class="pdp__buy-hint small muted pkg-2-only">
+                {hasPaymentLink ? (
+                  <>
+                    <Icon name="lock" size={16} /> {deposit != null ? `Aparta tu pieza con un anticipo del ${deposit} %` : 'Pago en línea'} en plataforma externa segura{IS_DEMO ? ' (simulado en esta demo)' : ''}. Después agendamos tu cita de medidas.
+                  </>
+                ) : (
+                  <>
+                    <Icon name="whatsapp" size={16} /> Esta pieza se cotiza por WhatsApp antes de enviarte el link de pago.
+                  </>
+                )}
+              </p>
+            )
+          }
+        </div>
+
+        <div class="pdp__secondary">
+          {
+            features.favorites && (
+              <button type="button" class="btn btn--link" data-fav-toggle={product.id} data-fav-name={d.name} aria-pressed="false">
+                <span data-fav-icon>
+                  <Icon name="heart" size={20} />
+                </span>
+                <span data-fav-text>Agregar a favoritos</span>
+              </button>
+            )
+          }
+          {
+            features.share && (
+              <button type="button" class="btn btn--link" data-share>
+                <Icon name="share" size={20} /> Compartir
+              </button>
+            )
+          }
+          <button type="button" class="btn btn--link" data-ask-whatsapp>
+            <Icon name="whatsapp" size={20} /> Consultar por WhatsApp
+          </button>
+        </div>
+      </form>
+
+      <p class="small muted pdp__note">
+        <Icon name="info" size={16} /> {isFrom ? 'Cada pieza se confecciona a tu medida. Telas, detalles de diseño y presupuesto se confirman en la cita.' : 'La disponibilidad es informativa y corresponde a la última actualización del catálogo. Confirmamos existencias antes de cobrar.'}
+      </p>
+    </section>
+
+    <!-- Detalles: en escritorio van debajo de la galería -->
+    <section class="pdp__details" aria-label="Detalles de la pieza">
+      <div class="accordion">
+        <details open>
+          <summary>Descripción <Icon name="chevron-down" size={18} /></summary>
+          <div class="accordion__body">
+            <p>{d.description}</p>
+            {
+              collections.length > 0 && (
+                <p class="small">
+                  Colección:{' '}
+                  {collections.map((c, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={collectionUrl(c.id)}>{c.data.name}</a>
+                    </>
+                  ))}
+                </p>
+              )
+            }
+          </div>
+        </details>
+        {
+          d.features.length > 0 && (
+            <details>
+              <summary>
+                Características <Icon name="chevron-down" size={18} />
+              </summary>
+              <div class="accordion__body">
+                <ul>
+                  {d.features.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          )
+        }
+        {
+          d.materials.length > 0 && (
+            <details>
+              <summary>
+                Materiales <Icon name="chevron-down" size={18} />
+              </summary>
+              <div class="accordion__body">
+                <ul>
+                  {d.materials.map((m) => (
+                    <li>{m}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          )
+        }
+        {
+          d.care.length > 0 && (
+            <details>
+              <summary>
+                Cuidados <Icon name="chevron-down" size={18} />
+              </summary>
+              <div class="accordion__body">
+                <ul>
+                  {d.care.map((c) => (
+                    <li>{c}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          )
+        }
+        {
+          storeConfig.leadTime && (
+            <details>
+              <summary>
+                Confección y pruebas <Icon name="chevron-down" size={18} />
+              </summary>
+              <div class="accordion__body">
+                <p>{storeConfig.leadTime}. Incluye toma de medidas y dos pruebas de ajuste.</p>
+                <p class="small">
+                  <a href={url('/proceso/')}>Conoce el proceso</a> o <a href={url('/cita/')}>agenda tu cita</a>.
+                </p>
+              </div>
+            </details>
+          )
+        }
+        <details>
+          <summary>Entregas y ajustes <Icon name="chevron-down" size={18} /></summary>
+          <div class="accordion__body">
+            <ul>
+              {storeConfig.shipping.methods.map((m) => <li>{m}</li>)}
+            </ul>
+            <p class="small">
+              Consulta nuestras <a href={url('/legal/politica-de-envios/')}>políticas de entrega</a> y <a href={url('/legal/politica-de-cambios/')}>de ajustes</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section" aria-labelledby="h-related">
+        <div class="container">
+          <SectionHeading id="h-related" title="También te puede gustar" />
+          <ProductGrid products={related} variant="row" />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Barra fija de compra en móvil -->
+  <div class="pdp-sticky" data-pdp-sticky hidden>
+    <div class="pdp-sticky__info">
+      <span class="pdp-sticky__name">{d.name}</span>
+      <Price price={fp.regular} salePrice={onSale ? fp.current : null} prefix={isFrom ? 'Desde' : undefined} />
+    </div>
+    <button type="button" class="btn btn--primary btn--sm" data-sticky-add>Agregar</button>
+  </div>
+
+  {
+    sizeGuide && (
+      <dialog id="size-guide" class="modal modal--wide" aria-labelledby="size-guide-title">
+        <div class="modal__head">
+          <h2 id="size-guide-title" class="modal__title">
+            {sizeGuide.data.title}
+          </h2>
+          <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar guía de tallas">
+            <Icon name="close" />
+          </button>
+        </div>
+        <div class="modal__body">
+          <div class="table-wrap">
+            <table class="size-table">
+              <caption class="visually-hidden">Medidas en {sizeGuide.data.unit}</caption>
+              <thead>
+                <tr>
+                  {sizeGuide.data.columns.map((c, i) => (
+                    <th scope="col">
+                      {c}
+                      {i > 0 && ` (${sizeGuide.data.unit})`}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sizeGuide.data.rows.map((r) => (
+                  <tr>
+                    {r.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {sizeGuide.data.note && <p class="small muted">{sizeGuide.data.note}</p>}
+        </div>
+      </dialog>
+    )
+  }
+
+  <dialog id="zoom" class="zoom" aria-label="Imagen ampliada">
+    <button type="button" class="icon-btn zoom__close" data-close-dialog aria-label="Cerrar imagen ampliada"><Icon name="close" /></button>
+    <button type="button" class="icon-btn zoom__nav zoom__nav--prev" data-zoom-prev aria-label="Imagen anterior"><Icon name="chevron-left" /></button>
+    <img class="zoom__img" data-zoom-img alt="" />
+    <button type="button" class="icon-btn zoom__nav zoom__nav--next" data-zoom-next aria-label="Imagen siguiente"><Icon name="chevron-right" /></button>
+  </dialog>
+
+  <script>
+    import '../../scripts/pdp-ui';
+  </script>
+</BaseLayout>

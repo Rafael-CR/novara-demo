@@ -1,0 +1,67 @@
+{
+  "sku": "BLU002",
+  "slug": "blusa-cuello-v-marina",
+  "name": "Blusa Cuello V Marina",
+  "shortDescription": "Blusa de crepé con escote en V plisado.",
+  "description": "Blusa de crepé de seda con escote en V y pliegues finos al frente. Versátil de día a noche.",
+  "category": "blusas",
+  "collections": [
+    "atelier-esencial"
+  ],
+  "price": 2900,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/blu002-1.webp",
+      "alt": "Blusa Cuello V Marina, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/blu002-2.webp",
+      "alt": "Blusa Cuello V Marina, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/blu002-detail.webp",
+      "alt": "Detalle de tela y acabados de Blusa Cuello V Marina",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "seda-marino",
+    "seda-marfil"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Crepé de seda"
+  ],
+  "features": [
+    "Escote en V con pliegues",
+    "Manga larga",
+    "Puño abotonado"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "blusa",
+    "cuello v",
+    "seda"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-blu002",
+  "createdAt": "2026-05-30"
+}

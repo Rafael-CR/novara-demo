@@ -1,0 +1,92 @@
+---
+import Icon from '../ui/Icon.astro';
+import Logo from './Logo.astro';
+import { getCollection } from 'astro:content';
+import { storeConfig } from '../../config/store.config';
+import { getCategories } from '../../lib/catalog';
+import { url, categoryUrl } from '../../lib/url';
+import { IS_DEMO } from '../../config/env';
+
+const categories = await getCategories();
+const legal = (await getCollection('legal')).sort((a, b) => a.data.order - b.data.order);
+const { contact, social, brand, paymentMethods } = storeConfig;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <section class="site-footer__brand" aria-label="Acerca de la marca">
+      <Logo variant="light" />
+      <p>{brand.description}</p>
+      <ul class="social" role="list">
+        {
+          social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn--light" aria-label={`${s.name} (se abre en otra pestaña)`}>
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <nav aria-labelledby="f-shop">
+      <h2 id="f-shop" class="site-footer__title">Atelier</h2>
+      <ul role="list">
+        <li><a href={url('/novedades/')}>Novedades</a></li>
+        <li><a href={url('/catalogo/')}>Catálogo completo</a></li>
+        <li><a href={url('/colecciones/')}>Colecciones</a></li>
+        <li><a href={url('/ofertas/')}>Ofertas</a></li>
+        {
+          categories.map((c) => (
+            <li>
+              <a href={categoryUrl(c.id)}>{c.data.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="f-help">
+      <h2 id="f-help" class="site-footer__title">Ayuda</h2>
+      <ul role="list">
+        <li><a href={url('/proceso/')}>El proceso</a></li>
+        {storeConfig.appointments && <li><a href={url('/cita/')}>Agenda tu cita</a></li>}
+        <li><a href={url('/nosotros/')}>Nosotros</a></li>
+        <li><a href={url('/contacto/')}>Contacto</a></li>
+        <li><a href={url('/preguntas-frecuentes/')}>Preguntas frecuentes</a></li>
+        {
+          legal.map((l) => (
+            <li>
+              <a href={url(`/legal/${l.id}/`)}>{l.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section aria-labelledby="f-contact">
+      <h2 id="f-contact" class="site-footer__title">Contacto{IS_DEMO && <span class="tag tag--demo">ficticio</span>}</h2>
+      <ul role="list" class="contact-list">
+        <li><Icon name="whatsapp" size={18} /> {contact.whatsappDisplay}</li>
+        <li><Icon name="mail" size={18} /> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        {
+          contact.hours.map((h) => (
+            <li>
+              <Icon name="clock" size={18} /> {h.days}: {h.time}
+            </li>
+          ))
+        }
+      </ul>
+      <h2 class="site-footer__title site-footer__title--spaced">Métodos de pago</h2>
+      <ul role="list" class="pay-list">
+        {paymentMethods.map((m) => <li>{m}</li>)}
+      </ul>
+    </section>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {year} {brand.legalName}. Todos los derechos reservados.</p>
+    {IS_DEMO && <p><a href={url('/creditos/')}>Créditos</a></p>}
+  </div>
+</footer>

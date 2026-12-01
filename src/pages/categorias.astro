@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ImageTiles from '../components/home/ImageTiles.astro';
+import { getCategories } from '../lib/catalog';
+import { categoryUrl } from '../lib/url';
+
+const categories = await getCategories();
+---
+
+<BaseLayout title="Categorías" description="Vestidos de gala, cóctel, trajes sastre, blazers, blusas y abrigos a la medida.">
+  <PageHeader title="Categorías" text="Elige una categoría para explorar sus piezas." crumbs={[{ label: 'Categorías' }]} />
+  <section class="section section--tight">
+    <div class="container">
+      <ImageTiles items={categories.map((c) => ({ href: categoryUrl(c.id), title: c.data.name, text: c.data.description, image: c.data.image }))} />
+    </div>
+  </section>
+</BaseLayout>

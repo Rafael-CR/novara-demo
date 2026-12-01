@@ -1,0 +1,7 @@
+{
+  "name": "Blazers",
+  "description": "Sacos y chaquetas estructurados, patronados a tu medida.",
+  "image": "categories/blazers.webp",
+  "order": 4,
+  "sizeGuide": "dama"
+}

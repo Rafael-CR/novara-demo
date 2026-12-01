@@ -1,0 +1,69 @@
+{
+  "sku": "BLZ002",
+  "slug": "blazer-oversize-atelier",
+  "name": "Blazer Oversize Atelier",
+  "shortDescription": "Blazer amplio de hombro estructurado.",
+  "description": "Silueta relajada y hombro estructurado para llevar con pantalón de vestir o sobre un vestido.",
+  "category": "blazers",
+  "collections": [
+    "atelier-esencial"
+  ],
+  "price": 5400,
+  "salePrice": 4590,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/blz002-1.webp",
+      "alt": "Blazer Oversize Atelier, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/blz002-2.webp",
+      "alt": "Blazer Oversize Atelier, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/blz002-detail.webp",
+      "alt": "Detalle de tela y acabados de Blazer Oversize Atelier",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-arena",
+    "lana-gris"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana fría",
+    "Forro de cupro"
+  ],
+  "features": [
+    "Silueta amplia",
+    "Hombro estructurado",
+    "Un botón"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "blazer",
+    "oversize",
+    "saco"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-blz002",
+  "createdAt": "2026-04-08"
+}

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { resolveImage } from '../lib/images';
+import { url } from '../lib/url';
+import { storeConfig } from '../config/store.config';
+
+const page = await getEntry('pages', 'proceso');
+if (!page) throw new Error('Falta src/content/pages/proceso.md');
+const { Content } = await render(page);
+const d = page.data;
+const dep = storeConfig.pricing.depositPercent;
+---
+
+<BaseLayout title={d.title} description={d.description}>
+  <PageHeader eyebrow="Alta costura a la medida" title="El proceso" text={storeConfig.leadTime ?? undefined} crumbs={[{ label: d.title }]} />
+  <section class="section">
+    <div class="container about">
+      <div class="prose about__story"><Content /></div>
+      {
+        d.images[0] && (
+          <Image src={resolveImage(d.images[0].src)} alt={d.images[0].alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" class="about__img" loading="eager" />
+        )
+      }
+    </div>
+  </section>
+  <section class="section section--alt" aria-labelledby="h-steps">
+    <div class="container">
+      <h2 id="h-steps" class="section-head__title">Paso a paso</h2>
+      <ol class="process" role="list">
+        {
+          d.steps.map((s, i) => (
+            <li class="process__step">
+              <span class="process__num">{String(i + 1).padStart(2, '0')}</span>
+              {s.time && <p class="eyebrow">{s.time}</p>}
+              <h3 class="process__title">{s.title}</h3>
+              <p class="muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container cta-band">
+      <div>
+        <h2 class="section-head__title">¿Lista para empezar?</h2>
+        <p class="muted">
+          La primera asesoría no tiene costo.{dep != null ? ` Para iniciar la confección se aparta con un anticipo del ${dep} %.` : ''}
+        </p>
+      </div>
+      <div class="cta-band__actions">
+        <a href={url('/cita/')} class="btn btn--primary">Agenda tu cita</a>
+        <a href={url('/catalogo/')} class="btn btn--outline">Ver piezas</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,70 @@
+{
+  "sku": "BLZ003",
+  "slug": "chaqueta-tweed-boucle",
+  "name": "Chaqueta Tweed Bouclé",
+  "shortDescription": "Chaqueta de tweed bouclé con ribetes.",
+  "description": "Chaqueta de cuello redondo en tweed bouclé, ribeteada con galón y con cadena interior para una caída perfecta.",
+  "category": "blazers",
+  "collections": [
+    "otono-invierno-2026"
+  ],
+  "price": 6800,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/blz003-1.webp",
+      "alt": "Chaqueta Tweed Bouclé, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/blz003-2.webp",
+      "alt": "Chaqueta Tweed Bouclé, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/blz003-detail.webp",
+      "alt": "Detalle de tela y acabados de Chaqueta Tweed Bouclé",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "tweed-crudo",
+    "tweed-negro"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Tweed bouclé",
+    "Forro de seda",
+    "Galón tejido"
+  ],
+  "features": [
+    "Cuello redondo",
+    "Ribetes de galón",
+    "Cadena interior en el bajo"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "tweed",
+    "chaqueta",
+    "bouclé",
+    "clásica"
+  ],
+  "featured": false,
+  "isNew": true,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-blz003",
+  "createdAt": "2026-11-01"
+}

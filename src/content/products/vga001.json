@@ -1,0 +1,74 @@
+{
+  "sku": "VGA001",
+  "slug": "vestido-aurora",
+  "name": "Vestido Aurora",
+  "shortDescription": "Vestido de gala con corsé interno y falda amplia.",
+  "description": "Nuestro vestido insignia: corpiño estructurado con corsetería interna, cintura marcada y falda amplia con cola corta. Patronado a tu medida y terminado a mano.",
+  "category": "vestidos-de-gala",
+  "collections": [
+    "noche"
+  ],
+  "price": 11500,
+  "priceByColor": {
+    "saten-negro": 12900,
+    "terciopelo-esmeralda": 13900
+  },
+  "images": [
+    {
+      "src": "products/vga001-1.webp",
+      "alt": "Vestido Aurora, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/vga001-2.webp",
+      "alt": "Vestido Aurora, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/vga001-detail.webp",
+      "alt": "Detalle de tela y acabados de Vestido Aurora",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "saten-negro",
+    "crepe-marfil",
+    "terciopelo-esmeralda"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Forro de seda habotai",
+    "Corsetería interna con varillas flexibles"
+  ],
+  "features": [
+    "Escote corazón con corsetería interna",
+    "Falda amplia con cola corta",
+    "Cierre invisible y botones forrados a mano"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "gala",
+    "noche",
+    "largo",
+    "novia civil",
+    "evento"
+  ],
+  "featured": true,
+  "isNew": true,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-vga001",
+  "createdAt": "2026-11-05"
+}

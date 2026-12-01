@@ -1,0 +1,36 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('legal')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((doc) => ({ params: { slug: doc.id }, props: { doc, all } }));
+}
+const { doc, all } = Astro.props as { doc: CollectionEntry<'legal'>; all: CollectionEntry<'legal'>[] };
+const { Content } = await render(doc);
+const updated = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'UTC' }).format(doc.data.updatedAt);
+---
+
+<BaseLayout title={doc.data.title} description={doc.data.description} type="article">
+  <PageHeader title={doc.data.title} text={`Última actualización: ${updated}`} crumbs={[{ label: 'Información legal' }, { label: doc.data.title }]} />
+  <section class="section">
+    <div class="container legal">
+      <nav class="legal__nav" aria-label="Información legal y comercial">
+        <ul role="list">
+          {
+            all.map((l) => (
+              <li>
+                <a href={url(`/legal/${l.id}/`)} aria-current={l.id === doc.id ? 'page' : undefined}>
+                  {l.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <article class="prose"><Content /></article>
+    </div>
+  </section>
+</BaseLayout>

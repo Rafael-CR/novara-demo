@@ -1,0 +1,47 @@
+{
+  "_instrucciones": "destino en src/assets → archivo de la carpeta de fotos, o un objeto { file, position: top|bottom|center, layout: \"split\" (foto vertical en formato horizontal), flip: true (espejo), veil: true (velo claro a la izquierda para el texto del hero) }. Ejecuta: npm run images:import -- \"/ruta/a/fotos\"",
+  "products/vga001-1.webp": "melvin-ankrah-d0bEg1Uetc4-unsplash.jpg",
+  "products/vga002-1.webp": "tamara-bellis-X2qRKqLKtg4-unsplash.jpg",
+  "products/vga003-1.webp": "knight-duong-77iyep3uIjg-unsplash.jpg",
+  "products/vco001-1.webp": "kate-skumen-PJRabkuH3_Q-unsplash.jpg",
+  "products/vco002-1.webp": "karen-willis-holmes-McLuTG2t4UQ-unsplash.jpg",
+  "products/vco003-1.webp": "ola-szkolda-L7WrhbtW6yU-unsplash.jpg",
+  "products/tsa001-1.webp": "olga-zhuravleva-A3MleA0jtoE-unsplash.jpg",
+  "products/tsa002-1.webp": "k-studios-yYtHU9egNLA-unsplash.jpg",
+  "products/tsa003-1.webp": "nassim-boughazi-dodzmVtjoKs-unsplash.jpg",
+  "products/blz001-1.webp": "ola-szkolda-3_ZeD-2ITEs-unsplash.jpg",
+  "products/blz002-1.webp": "daniel-dalea-CqwVcsOZil4-unsplash.jpg",
+  "products/blz003-1.webp": "laura-chouette-69ml7nXgS-8-unsplash.jpg",
+  "products/blu001-1.webp": "engin-akyurt-jaZoffxg1yc-unsplash.jpg",
+  "products/blu002-1.webp": "imana-4SRDb1NApe4-unsplash.jpg",
+  "products/blu003-1.webp": "yasu-shots-_y6hMz1pJC0-unsplash.jpg",
+  "products/abr001-1.webp": "reza-delkhosh-Ms5iR0egFOM-unsplash.jpg",
+  "products/abr002-1.webp": "rich-soul-lrlMIJM4rFI-unsplash.jpg",
+  "banners/01-atelier.webp": {
+    "file": "alberto-ortega-blanco-1PvLj8s66cE-unsplash.jpg",
+    "flip": true,
+    "veil": true,
+    "position": "top"
+  },
+  "banners/02-noche.webp": {
+    "file": "marius-muresan-eNOAalzDivo-unsplash.jpg",
+    "veil": true
+  },
+  "banners/03-proceso.webp": {
+    "file": "vitaly-gariev-4llRev_UMgw-unsplash.jpg",
+    "veil": true
+  },
+  "collections/noche.webp": "globaldsio-it-solution-J35muhi0am4-unsplash.jpg",
+  "collections/atelier-esencial.webp": {
+    "file": "jonathan-borba-6wbph5GPkfQ-unsplash.jpg",
+    "position": "top"
+  },
+  "collections/otono-invierno-2026.webp": "ali-karimiboroujeni-mXwZGUJABVI-unsplash.jpg",
+  "pages/nosotros-1.webp": {
+    "file": "amanda-vick-zw_oaDbfzyE-unsplash.jpg",
+    "position": "top"
+  },
+  "pages/nosotros-2.webp": "pierre-bamin-tYPQu6YFO5g-unsplash.jpg",
+  "products/abr003-1.webp": "vadim-berg-C1MRmjaASc4-unsplash.jpg",
+  "pages/proceso-1.webp": "vitaly-gariev-2WEw9_LIk3o-unsplash.jpg"
+}

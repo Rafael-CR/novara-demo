@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import ProductListing from '../../components/product/ProductListing.astro';
+import { getCollections, getProducts, type Collection } from '../../lib/catalog';
+import { resolveImage } from '../../lib/images';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getCollections()).map((collection) => ({ params: { slug: collection.id }, props: { collection } }));
+}
+const { collection } = Astro.props as { collection: Collection };
+const products = (await getProducts()).filter((p) => p.data.collections.some((c) => c.id === collection.id));
+---
+
+<BaseLayout title={collection.data.name} description={collection.data.description}>
+  <header class="collection-hero">
+    <Image src={resolveImage(collection.data.image)} alt="" widths={[640, 1200]} sizes="100vw" class="collection-hero__img" loading="eager" fetchpriority="high" />
+    <div class="container collection-hero__content">
+      <Breadcrumbs items={[{ label: 'Colecciones', href: url('/colecciones/') }, { label: collection.data.name }]} />
+      <p class="eyebrow">Colección</p>
+      <h1 class="page-header__title">{collection.data.name}</h1>
+      <p class="page-header__text">{collection.data.description}</p>
+    </div>
+  </header>
+  <section class="section section--tight">
+    <div class="container">
+      <ProductListing products={products} />
+    </div>
+  </section>
+</BaseLayout>

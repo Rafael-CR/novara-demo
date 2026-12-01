@@ -1,0 +1,36 @@
+---
+import { url } from '../../lib/url';
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+const all = [{ label: 'Inicio', href: url('/') }, ...items];
+const site = Astro.site ?? new URL('http://localhost');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.label,
+    ...(it.href ? { item: new URL(it.href, site).href } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol role="list">
+    {
+      all.map((it, i) =>
+        it.href && i < all.length - 1 ? (
+          <li>
+            <a href={it.href}>{it.label}</a>
+          </li>
+        ) : (
+          <li aria-current="page">{it.label}</li>
+        ),
+      )
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

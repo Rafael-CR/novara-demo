@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ProductListing from '../components/product/ProductListing.astro';
+import { getProducts } from '../lib/catalog';
+
+const products = await getProducts();
+---
+
+<BaseLayout title="Catálogo" description="Vestidos de gala, vestidos de cóctel, trajes sastre, blazers, blusas y abrigos confeccionados a la medida.">
+  <PageHeader title="Catálogo" text="Todas nuestras piezas, confeccionadas a tu medida. Filtra por categoría, tela o precio." crumbs={[{ label: 'Catálogo' }]}>
+    <p class="search-label" data-query-label hidden>Resultados de búsqueda para «<span></span>»</p>
+  </PageHeader>
+  <section class="section section--tight">
+    <div class="container">
+      <ProductListing products={products} showSearch />
+    </div>
+  </section>
+</BaseLayout>

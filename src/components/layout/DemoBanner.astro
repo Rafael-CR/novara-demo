@@ -1,0 +1,24 @@
+---
+/** Franja que identifica la demostración e incluye el selector de paquete comercial. Solo se renderiza en la demo. */
+---
+
+<div class="demo-bar" role="region" aria-label="Aviso de demostración">
+  <div class="container demo-bar__inner">
+    <p class="demo-bar__text">
+      <strong>DEMO</strong>
+      <span class="demo-bar__long">Sitio de demostración: marca, piezas y precios ficticios. No se realizan cobros ni pedidos reales.</span>
+      <span class="demo-bar__short">Sitio de demostración, sin cobros reales.</span>
+    </p>
+    <fieldset class="pkg-switch">
+      <legend class="pkg-switch__legend">Modalidad:</legend>
+      <label class="pkg-switch__opt">
+        <input type="radio" name="demo-package" value="1" checked />
+        <span><span class="pkg-switch__num">Paquete 1</span><span class="pkg-switch__desc"> · Pedidos por WhatsApp</span></span>
+      </label>
+      <label class="pkg-switch__opt">
+        <input type="radio" name="demo-package" value="2" />
+        <span><span class="pkg-switch__num">Paquete 2</span><span class="pkg-switch__desc"> · Anticipo en línea</span></span>
+      </label>
+    </fieldset>
+  </div>
+</div>

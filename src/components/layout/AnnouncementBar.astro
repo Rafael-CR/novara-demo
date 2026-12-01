@@ -1,0 +1,18 @@
+---
+import { storeConfig } from '../../config/store.config';
+const items = storeConfig.announcements;
+---
+
+{
+  items.length > 0 && (
+    <div class="announce" role="region" aria-label="Avisos y promociones">
+      <ul class="announce__list" role="list">
+        {items.map((text, i) => (
+          <li class:list={['announce__item', { 'is-active': i === 0 }]} data-announcement>
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

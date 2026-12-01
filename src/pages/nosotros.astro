@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import { resolveImage } from '../lib/images';
+import { url } from '../lib/url';
+import { storeConfig } from '../config/store.config';
+
+const page = await getEntry('pages', 'nosotros');
+if (!page) throw new Error('Falta src/content/pages/nosotros.md');
+const { Content } = await render(page);
+const d = page.data;
+---
+
+<BaseLayout title={d.title} description={d.description}>
+  <PageHeader eyebrow={storeConfig.brand.legalName} title="Nuestra historia" text={storeConfig.brand.tagline} crumbs={[{ label: d.title }]} />
+
+  <section class="section">
+    <div class="container about">
+      <div class="prose about__story"><Content /></div>
+      {
+        d.images[0] && (
+          <Image src={resolveImage(d.images[0].src)} alt={d.images[0].alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" class="about__img" loading="lazy" />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container about-mv">
+      {
+        d.mission && (
+          <div>
+            <p class="eyebrow">Misión</p>
+            <p class="about-mv__text">{d.mission}</p>
+          </div>
+        )
+      }
+      {
+        d.vision && (
+          <div>
+            <p class="eyebrow">Visión</p>
+            <p class="about-mv__text">{d.vision}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    d.values.length > 0 && (
+      <section class="section" aria-labelledby="h-values">
+        <div class="container">
+          <h2 id="h-values" class="section-head__title">
+            Nuestros valores
+          </h2>
+          <ul class="value-grid" role="list">
+            {d.values.map((v) => (
+              <li class="value">
+                <h3 class="value__title">{v.title}</h3>
+                <p class="muted">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--alt" aria-labelledby="h-diff">
+    <div class="container about">
+      {
+        d.images[1] && (
+          <Image src={resolveImage(d.images[1].src)} alt={d.images[1].alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" class="about__img" loading="lazy" />
+        )
+      }
+      <div>
+        <h2 id="h-diff" class="section-head__title">Lo que nos distingue</h2>
+        <ul class="highlights" role="list">
+          {
+            d.highlights.map((h) => (
+              <li>
+                <Icon name="check" size={20} />
+                <div>
+                  <strong>{h.title}</strong>
+                  <p class="muted">{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        {d.commitment && <blockquote class="commitment">{d.commitment}</blockquote>}
+        <a href={url('/catalogo/')} class="btn btn--primary">Conoce el catálogo</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { storeConfig } from '../config/store.config';
+const L = storeConfig.labels;
+---
+
+<BaseLayout title={L.cart} description="Revisa las piezas de tu selección." noindex>
+  <PageHeader title={L.cart} crumbs={[{ label: L.cart }]} />
+  <section class="section section--tight">
+    <div class="container" data-cart-page>
+      <div class="skeleton-list" data-loading><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/cart-page';
+  </script>
+</BaseLayout>

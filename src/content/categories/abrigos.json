@@ -1,0 +1,7 @@
+{
+  "name": "Abrigos",
+  "description": "Abrigos y trench en lanas nobles para la temporada.",
+  "image": "categories/abrigos.webp",
+  "order": 6,
+  "sizeGuide": "dama"
+}

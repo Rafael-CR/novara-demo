@@ -1,0 +1,20 @@
+---
+/** Logotipo: imagen si storeConfig.brand.logo existe, si no, wordmark tipográfico. */
+import { Image } from 'astro:assets';
+import { storeConfig } from '../../config/store.config';
+import { resolveImage, hasImage } from '../../lib/images';
+
+interface Props {
+  variant?: 'dark' | 'light';
+}
+const { variant = 'dark' } = Astro.props;
+const logo = storeConfig.brand.logo && hasImage(storeConfig.brand.logo) ? resolveImage(storeConfig.brand.logo) : null;
+---
+
+{
+  logo ? (
+    <Image src={logo} alt={storeConfig.brand.name} height={32} class="logo-img" loading="eager" />
+  ) : (
+    <span class:list={['wordmark', `wordmark--${variant}`]}>{storeConfig.brand.name}</span>
+  )
+}

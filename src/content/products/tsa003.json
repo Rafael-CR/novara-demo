@@ -1,0 +1,69 @@
+{
+  "sku": "TSA003",
+  "slug": "traje-tres-piezas-victoria",
+  "name": "Traje Tres Piezas Victoria",
+  "shortDescription": "Traje de tres piezas con chaleco.",
+  "description": "La sastrería clásica reinterpretada para dama: saco, chaleco con espalda de seda y pantalón cigarette.",
+  "category": "trajes-sastre",
+  "collections": [
+    "atelier-esencial"
+  ],
+  "price": 12800,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/tsa003-1.webp",
+      "alt": "Traje Tres Piezas Victoria, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/tsa003-2.webp",
+      "alt": "Traje Tres Piezas Victoria, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/tsa003-detail.webp",
+      "alt": "Detalle de tela y acabados de Traje Tres Piezas Victoria",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "lana-gris",
+    "lana-negra"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Lana fría Super 130s",
+    "Forro de seda"
+  ],
+  "features": [
+    "Saco, chaleco y pantalón",
+    "Chaleco con espalda de seda",
+    "Pantalón cigarette"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "traje",
+    "tres piezas",
+    "chaleco",
+    "etiqueta"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-tsa003",
+  "createdAt": "2026-05-15"
+}

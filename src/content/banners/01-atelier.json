@@ -1,0 +1,12 @@
+{
+  "eyebrow": "NOVARA Atelier",
+  "title": "Alta costura a tu medida",
+  "text": "Diseñamos y confeccionamos cada pieza con tus medidas, en telas nobles y con dos pruebas incluidas.",
+  "cta": {
+    "label": "Agenda tu cita",
+    "href": "/cita/"
+  },
+  "image": "banners/01-atelier.webp",
+  "imageAlt": "Perfil de una modelo con aretes escultóricos y vestido drapeado en tono azul cielo",
+  "order": 1
+}

@@ -1,0 +1,69 @@
+{
+  "sku": "VGA002",
+  "slug": "vestido-selene",
+  "name": "Vestido Selene",
+  "shortDescription": "Vestido columna al bies con espalda drapeada.",
+  "description": "Corte al bies que sigue la línea del cuerpo, con un drapeado profundo en la espalda. Una pieza de líneas puras para noches de etiqueta.",
+  "category": "vestidos-de-gala",
+  "collections": [
+    "noche"
+  ],
+  "price": 14500,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/vga002-1.webp",
+      "alt": "Vestido Selene, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/vga002-2.webp",
+      "alt": "Vestido Selene, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/vga002-detail.webp",
+      "alt": "Detalle de tela y acabados de Vestido Selene",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "saten-champagne",
+    "saten-negro"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Satén de seda 100%",
+    "Forro de seda"
+  ],
+  "features": [
+    "Silueta columna al bies",
+    "Escote drapeado en la espalda",
+    "Tirantes finos ajustables"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "gala",
+    "satén",
+    "espalda descubierta",
+    "largo"
+  ],
+  "featured": true,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-vga002",
+  "createdAt": "2026-09-20"
+}

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import { storeConfig } from '../config/store.config';
+import { IS_DEMO } from '../config/env';
+import { whatsappLink } from '../lib/whatsapp';
+
+const { contact, social, shipping } = storeConfig;
+const waHref = whatsappLink(contact.whatsapp, `Hola, me gustaría recibir información de ${storeConfig.brand.name}.`);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  name: storeConfig.brand.legalName,
+  telephone: contact.phone,
+  email: contact.email,
+  address: contact.address,
+  openingHours: contact.hours.map((h) => `${h.days} ${h.time}`),
+};
+---
+
+<BaseLayout title="Contacto" description={`Contacta a ${storeConfig.brand.name} por WhatsApp, teléfono o correo. Horarios de atención y métodos de entrega.`} jsonLd={IS_DEMO ? undefined : ld}>
+  <PageHeader title="Contacto" text="Estamos para ayudarte con tallas, disponibilidad, envíos y pagos." crumbs={[{ label: 'Contacto' }]} />
+  <section class="section">
+    <div class="container">
+      {
+        IS_DEMO && (
+          <div class="alert alert--demo contact__demo">
+            <Icon name="info" size={20} />
+            <p>
+              <strong>Información ficticia:</strong> todos los datos de contacto de esta página son de ejemplo para la demostración.
+            </p>
+          </div>
+        )
+      }
+      <div class="contact-grid">
+        <div class="contact-card">
+          <Icon name="whatsapp" size={28} />
+          <h2>WhatsApp</h2>
+          <p>{contact.whatsappDisplay}</p>
+          <a href={IS_DEMO ? '#' : waHref} class="btn btn--wa btn--sm" data-wa-contact={IS_DEMO ? 'demo' : 'real'} target={IS_DEMO ? undefined : '_blank'} rel="noopener noreferrer">
+            Escribir por WhatsApp
+          </a>
+        </div>
+        <div class="contact-card">
+          <Icon name="phone" size={28} />
+          <h2>Teléfono</h2>
+          <p><a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a></p>
+        </div>
+        <div class="contact-card">
+          <Icon name="mail" size={28} />
+          <h2>Correo</h2>
+          <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        </div>
+        <div class="contact-card">
+          <Icon name="clock" size={28} />
+          <h2>Horarios</h2>
+          <ul role="list">{contact.hours.map((h) => <li>{h.days}: {h.time}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="contact-split">
+        <div>
+          <h2 class="section-head__title">Tienda física</h2>
+          {
+            contact.address ? (
+              <>
+                <p class="contact-address">
+                  <Icon name="pin" size={20} /> {contact.address}
+                </p>
+                {contact.mapUrl && (
+                  <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" class="map-card" aria-label="Ver ubicación en el mapa (se abre en otra pestaña)">
+                    <span class="map-card__pin">
+                      <Icon name="pin" size={32} />
+                    </span>
+                    <span class="map-card__label">Ver ubicación en el mapa</span>
+                  </a>
+                )}
+              </>
+            ) : (
+              <p class="muted">Por ahora solo vendemos en línea.</p>
+            )
+          }
+        </div>
+        <div>
+          <h2 class="section-head__title">Métodos de entrega</h2>
+          <ul class="highlights" role="list">
+            {
+              shipping.methods.map((m) => (
+                <li>
+                  <Icon name="truck" size={20} />
+                  <span>{m}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <h2 class="section-head__title contact__social-title">Redes sociales</h2>
+          <ul class="social-band__list" role="list">
+            {
+              social.map((s) => (
+                <li>
+                  <a href={s.url} class="btn btn--outline btn--sm" target="_blank" rel="noopener noreferrer">
+                    <Icon name={s.icon} size={18} /> {s.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

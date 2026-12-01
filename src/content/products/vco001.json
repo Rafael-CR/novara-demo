@@ -1,0 +1,70 @@
+{
+  "sku": "VCO001",
+  "slug": "vestido-lia",
+  "name": "Vestido Lía",
+  "shortDescription": "Vestido midi con botonadura forrada.",
+  "description": "Vestido midi de cintura marcada y botonadura frontal forrada a mano. Ideal para bodas de tarde y celebraciones.",
+  "category": "vestidos-de-coctel",
+  "collections": [
+    "noche",
+    "otono-invierno-2026"
+  ],
+  "price": 6900,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/vco001-1.webp",
+      "alt": "Vestido Lía, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/vco001-2.webp",
+      "alt": "Vestido Lía, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/vco001-detail.webp",
+      "alt": "Detalle de tela y acabados de Vestido Lía",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "saten-vino",
+    "saten-negro"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Satén de seda",
+    "Botones forrados"
+  ],
+  "features": [
+    "Largo midi",
+    "Botonadura frontal forrada",
+    "Manga tres cuartos"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "cóctel",
+    "midi",
+    "boda de día",
+    "vino"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-vco001",
+  "createdAt": "2026-08-14"
+}

@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import { url } from '../lib/url';
+import { IS_DEMO } from '../config/env';
+
+const faqs = await getCollection('faq');
+const groups = [...new Set(faqs.map((f) => f.data.group))];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.data.question, acceptedAnswer: { '@type': 'Answer', text: f.data.answer } })),
+};
+---
+
+<BaseLayout title="Preguntas frecuentes" description="Resolvemos tus dudas sobre compras, pagos, tallas, envíos, cambios y devoluciones." jsonLd={IS_DEMO ? undefined : ld}>
+  <PageHeader title="Preguntas frecuentes" text="Todo lo que necesitas saber para comprar con confianza." crumbs={[{ label: 'Preguntas frecuentes' }]} />
+  <section class="section">
+    <div class="container container--narrow">
+      {
+        groups.map((g) => (
+          <section class="faq-group" aria-labelledby={`faq-${g}`}>
+            <h2 class="faq-group__title" id={`faq-${g}`}>
+              {g}
+            </h2>
+            <div class="accordion">
+              {faqs
+                .filter((f) => f.data.group === g)
+                .map((f) => (
+                  <details id={f.data.id}>
+                    <summary>
+                      {f.data.question} <Icon name="chevron-down" size={18} />
+                    </summary>
+                    <div class="accordion__body">
+                      <p>{f.data.answer}</p>
+                    </div>
+                  </details>
+                ))}
+            </div>
+          </section>
+        ))
+      }
+      <div class="faq-cta">
+        <p>¿No encontraste lo que buscabas?</p>
+        <a href={url('/contacto/')} class="btn btn--outline">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,178 @@
+---
+import Icon from '../ui/Icon.astro';
+import Logo from './Logo.astro';
+import { getCategories } from '../../lib/catalog';
+import { url, categoryUrl, stripBase } from '../../lib/url';
+import { features } from '../../lib/features';
+import { storeConfig } from '../../config/store.config';
+
+const categories = await getCategories();
+const current = stripBase(Astro.url.pathname);
+const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+
+const nav = [
+  { label: 'Novedades', href: '/novedades/' },
+  { label: 'Catálogo', href: '/catalogo/' },
+  { label: 'Colecciones', href: '/colecciones/' },
+  { label: 'El proceso', href: '/proceso/' },
+  { label: 'Ofertas', href: '/ofertas/', accent: true },
+];
+const hasAppointments = storeConfig.appointments !== null;
+const L = storeConfig.labels;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <button type="button" class="icon-btn site-header__menu" data-open-dialog="mobile-menu" aria-label="Abrir menú" aria-haspopup="dialog">
+      <Icon name="menu" />
+    </button>
+
+    <a href={url('/')} class="site-header__logo" aria-label="Inicio">
+      <Logo />
+    </a>
+
+    <nav class="main-nav" aria-label="Principal">
+      <ul role="list">
+        {
+          nav.slice(1, 2).map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="has-submenu" data-submenu>
+          <button type="button" aria-expanded="false" aria-controls="submenu-categorias" class:list={{ 'is-current': current.startsWith('/categoria') }}>
+            Categorías <Icon name="chevron-down" size={14} />
+          </button>
+          <div class="submenu" id="submenu-categorias">
+            <ul role="list">
+              {
+                categories.map((c) => (
+                  <li>
+                    <a href={categoryUrl(c.id)} aria-current={current.startsWith(`/categoria/${c.id}`) ? 'page' : undefined}>
+                      {c.data.name}
+                    </a>
+                  </li>
+                ))
+              }
+              <li><a href={url('/categorias/')} class="submenu__all">Ver todas</a></li>
+            </ul>
+          </div>
+        </li>
+        {
+          nav.slice(2).map((item) => (
+            <li>
+              <a href={url(item.href)} class:list={{ 'is-accent': item.accent }} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {
+        hasAppointments && (
+          <a href={url('/cita/')} class="btn btn--primary btn--sm site-header__cta">
+            Agenda tu cita
+          </a>
+        )
+      }
+      <button type="button" class="icon-btn" data-search-toggle aria-expanded="false" aria-controls="search-panel" aria-label="Buscar piezas">
+        <Icon name="search" />
+      </button>
+      {
+        features.favorites && (
+          <a href={url('/favoritos/')} class="icon-btn has-badge" aria-label="Favoritos">
+            <Icon name="heart" />
+            <span class="badge" data-fav-count hidden>
+              0
+            </span>
+          </a>
+        )
+      }
+      <a href={url('/carrito/')} class="icon-btn has-badge" data-open-dialog="minicart" data-cart-label aria-label={`${L.cart}, 0 ${L.items}`} aria-haspopup="dialog">
+        <Icon name="bag" />
+        <span class="badge" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="search-panel" class="search-panel" hidden>
+    <form class="container search-form" action={url('/catalogo/')} method="get" role="search" data-search-form>
+      <label for="header-search" class="visually-hidden">Buscar piezas</label>
+      <Icon name="search" />
+      <input id="header-search" name="q" type="search" placeholder="Buscar vestidos, trajes, telas…" autocomplete="off" maxlength="80" enterkeyhint="search" />
+      <button type="submit" class="btn btn--primary btn--sm">Buscar</button>
+    </form>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="drawer drawer--left" aria-label="Menú">
+  <div class="drawer__head">
+    <Logo />
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar menú"><Icon name="close" /></button>
+  </div>
+  <div class="drawer__body">
+    <form action={url('/catalogo/')} method="get" role="search" class="search-form search-form--drawer" data-search-form>
+      <label for="drawer-search" class="visually-hidden">Buscar piezas</label>
+      <Icon name="search" />
+      <input id="drawer-search" name="q" type="search" placeholder="Buscar piezas" maxlength="80" enterkeyhint="search" />
+    </form>
+    <nav aria-label="Menú móvil">
+      <ul role="list" class="mobile-nav">
+        <li><a href={url('/')}>Inicio</a></li>
+        {
+          nav.slice(0, 2).map((item) => (
+            <li>
+              <a href={url(item.href)}>{item.label}</a>
+            </li>
+          ))
+        }
+        <li>
+          <details class="mobile-nav__group">
+            <summary>Categorías <Icon name="chevron-down" size={16} /></summary>
+            <ul role="list">
+              {
+                categories.map((c) => (
+                  <li>
+                    <a href={categoryUrl(c.id)}>{c.data.name}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+        </li>
+        {
+          nav.slice(2).map((item) => (
+            <li>
+              <a href={url(item.href)} class:list={{ 'is-accent': item.accent }}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          features.favorites && (
+            <li>
+              <a href={url('/favoritos/')}>Favoritos</a>
+            </li>
+          )
+        }
+        <li><a href={url('/nosotros/')}>Nosotros</a></li>
+        <li><a href={url('/contacto/')}>Contacto</a></li>
+        <li><a href={url('/preguntas-frecuentes/')}>Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+    {
+      hasAppointments && (
+        <a href={url('/cita/')} class="btn btn--primary btn--block mobile-nav__cta">
+          Agenda tu cita
+        </a>
+      )
+    }
+  </div>
+</dialog>

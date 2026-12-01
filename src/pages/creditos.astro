@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import credits from '../content/credits.json';
+
+interface Credit {
+  file: string;
+  provider: 'unsplash' | 'pexels';
+  author: string;
+  authorUrl: string;
+  photoUrl: string;
+}
+// Una entrada por fotografía (varias imágenes pueden ser del mismo autor).
+const list = (credits as Credit[]).filter((c, i, all) => all.findIndex((x) => x.photoUrl === c.photoUrl) === i);
+const providerName = { unsplash: 'Unsplash', pexels: 'Pexels' } as const;
+const providerUrl = { unsplash: 'https://unsplash.com/?utm_source=novara_demo&utm_medium=referral', pexels: 'https://www.pexels.com' } as const;
+const providers = [...new Set(list.map((c) => c.provider))];
+---
+
+<BaseLayout title="Créditos" description="Créditos de imágenes y recursos utilizados en el sitio." noindex>
+  <PageHeader title="Créditos" crumbs={[{ label: 'Créditos' }]} />
+  <section class="section">
+    <div class="container prose">
+      <h2>Marca y contenido</h2>
+      <p>NOVARA Atelier es una marca ficticia creada para esta demostración. Productos, precios, datos de contacto y textos legales son ilustrativos.</p>
+      <h2>Fotografías</h2>
+      {
+        list.length === 0 ? (
+          <p>Las ilustraciones de producto son marcadores de posición generados para la demostración.</p>
+        ) : (
+          <>
+            <p>
+              Fotografías de{' '}
+              {providers.map((p, i) => (
+                <>
+                  {i > 0 && ' y '}
+                  <a href={providerUrl[p]} target="_blank" rel="noopener noreferrer">
+                    {providerName[p]}
+                  </a>
+                </>
+              ))}
+              , usadas bajo su licencia gratuita. Las fotografías son ilustrativas y no corresponden a piezas reales de la marca.
+            </p>
+            <ul>
+              {list.map((c) => (
+                <li>
+                  <a href={c.photoUrl} target="_blank" rel="noopener noreferrer">
+                    Foto
+                  </a>{' '}
+                  de{' '}
+                  <a href={c.authorUrl} target="_blank" rel="noopener noreferrer">
+                    {c.author}
+                  </a>{' '}
+                  en {providerName[c.provider]}
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+      <h2>Tipografías</h2>
+      <ul>
+        <li>Inter — SIL Open Font License 1.1.</li>
+        <li>Cormorant Garamond — SIL Open Font License 1.1.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

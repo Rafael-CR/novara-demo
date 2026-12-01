@@ -1,0 +1,73 @@
+{
+  "sku": "ABR003",
+  "slug": "trench-atelier",
+  "name": "Trench Atelier",
+  "shortDescription": "Trench clásico cruzado con cinturón.",
+  "description": "La gabardina clásica, patronada a tu medida: cruzada, con cinturón y largo a media pierna.",
+  "category": "abrigos",
+  "collections": [
+    "otono-invierno-2026",
+    "atelier-esencial"
+  ],
+  "price": 7800,
+  "salePrice": 6630,
+  "priceByColor": {
+    "lana-negra": 8400
+  },
+  "images": [
+    {
+      "src": "products/abr003-1.webp",
+      "alt": "Trench Atelier, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/abr003-2.webp",
+      "alt": "Trench Atelier, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/abr003-detail.webp",
+      "alt": "Detalle de tela y acabados de Trench Atelier",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "gabardina-arena",
+    "lana-negra"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Gabardina de algodón impermeable",
+    "Forro de cupro"
+  ],
+  "features": [
+    "Cruzado con cinturón",
+    "Hombreras con charretera",
+    "Largo a media pierna"
+  ],
+  "care": [
+    "Lavado en seco",
+    "Cepillar después de cada uso",
+    "Colgar en gancho de hombros anchos"
+  ],
+  "tags": [
+    "trench",
+    "gabardina",
+    "lluvia",
+    "clásico"
+  ],
+  "featured": false,
+  "isNew": false,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-abr003",
+  "createdAt": "2026-04-22"
+}

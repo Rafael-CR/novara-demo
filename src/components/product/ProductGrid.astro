@@ -1,0 +1,20 @@
+---
+import ProductCard from './ProductCard.astro';
+import type { Product } from '../../lib/catalog';
+interface Props {
+  products: Product[];
+  eagerCount?: number;
+  variant?: 'grid' | 'row';
+}
+const { products, eagerCount = 0, variant = 'grid' } = Astro.props;
+---
+
+<ul class:list={['product-grid', `product-grid--${variant}`]} role="list" data-product-grid>
+  {
+    products.map((p, i) => (
+      <li data-grid-item={p.id}>
+        <ProductCard product={p} eager={i < eagerCount} />
+      </li>
+    ))
+  }
+</ul>

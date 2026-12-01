@@ -1,0 +1,43 @@
+{
+  "title": "Guía de medidas",
+  "unit": "cm",
+  "columns": [
+    "Talla de referencia",
+    "Busto",
+    "Cintura",
+    "Cadera"
+  ],
+  "rows": [
+    [
+      "XS",
+      "80–84",
+      "62–66",
+      "88–92"
+    ],
+    [
+      "S",
+      "84–88",
+      "66–70",
+      "92–96"
+    ],
+    [
+      "M",
+      "88–94",
+      "70–76",
+      "96–102"
+    ],
+    [
+      "L",
+      "94–100",
+      "76–82",
+      "102–108"
+    ],
+    [
+      "XL",
+      "100–106",
+      "82–88",
+      "108–114"
+    ]
+  ],
+  "note": "Las piezas se confeccionan con tus medidas exactas en la cita de medidas. Si eliges una talla de referencia, la usamos como punto de partida para el patrón y ajustamos en las pruebas."
+}

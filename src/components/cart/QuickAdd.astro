@@ -1,0 +1,17 @@
+---
+/**
+ * Panel de "agregar rápido" que abren los botones de las tarjetas de producto ([data-quick-add]).
+ * Permite elegir color/tela y talla/medidas sin salir del listado. Se llena desde scripts/quick-add.ts.
+ */
+import Icon from '../ui/Icon.astro';
+import { storeConfig } from '../../config/store.config';
+const L = storeConfig.labels;
+---
+
+<dialog id="quick-add" class="modal quick-add" aria-labelledby="quick-add-title">
+  <div class="modal__head">
+    <h2 id="quick-add-title" class="modal__title">{L.addToCart}</h2>
+    <button type="button" class="icon-btn" data-close-dialog aria-label="Cerrar"><Icon name="close" /></button>
+  </div>
+  <form class="modal__body quick-add__body" data-quick-add-form novalidate></form>
+</dialog>

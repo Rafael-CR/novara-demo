@@ -1,0 +1,107 @@
+[
+  {
+    "id": "saten-negro",
+    "name": "Satén de seda · Negro",
+    "hex": "#151515"
+  },
+  {
+    "id": "saten-champagne",
+    "name": "Satén de seda · Champagne",
+    "hex": "#D9C3A0"
+  },
+  {
+    "id": "saten-vino",
+    "name": "Satén · Vino",
+    "hex": "#5C1F2B"
+  },
+  {
+    "id": "crepe-marfil",
+    "name": "Crepé · Marfil",
+    "hex": "#EFE8DA"
+  },
+  {
+    "id": "crepe-negro",
+    "name": "Crepé · Negro",
+    "hex": "#1B1B1B"
+  },
+  {
+    "id": "crepe-rojo",
+    "name": "Crepé · Rojo carmín",
+    "hex": "#8E1B22"
+  },
+  {
+    "id": "terciopelo-esmeralda",
+    "name": "Terciopelo · Esmeralda",
+    "hex": "#1F4D3A"
+  },
+  {
+    "id": "tafeta-azul",
+    "name": "Tafeta · Azul noche",
+    "hex": "#1C2541"
+  },
+  {
+    "id": "lana-negra",
+    "name": "Lana fría · Negro",
+    "hex": "#1A1A1A"
+  },
+  {
+    "id": "lana-arena",
+    "name": "Lana fría · Arena",
+    "hex": "#CDBBA0"
+  },
+  {
+    "id": "lana-gris",
+    "name": "Lana fría · Gris Oxford",
+    "hex": "#4A4A4D"
+  },
+  {
+    "id": "lino-marfil",
+    "name": "Lino · Marfil",
+    "hex": "#EDE6D8"
+  },
+  {
+    "id": "tweed-crudo",
+    "name": "Tweed bouclé · Crudo",
+    "hex": "#E6DDCB"
+  },
+  {
+    "id": "tweed-negro",
+    "name": "Tweed bouclé · Negro",
+    "hex": "#2A2A2A"
+  },
+  {
+    "id": "seda-beige",
+    "name": "Seda · Beige",
+    "hex": "#D8C7AE"
+  },
+  {
+    "id": "seda-marfil",
+    "name": "Seda · Marfil",
+    "hex": "#F1EBDF"
+  },
+  {
+    "id": "seda-marino",
+    "name": "Seda · Azul marino",
+    "hex": "#1F2A44"
+  },
+  {
+    "id": "algodon-blanco",
+    "name": "Algodón egipcio · Blanco",
+    "hex": "#FFFFFF"
+  },
+  {
+    "id": "lana-camel",
+    "name": "Lana · Camel",
+    "hex": "#B48A5E"
+  },
+  {
+    "id": "lana-cuadros",
+    "name": "Lana · Príncipe de Gales",
+    "hex": "#7A6A58"
+  },
+  {
+    "id": "gabardina-arena",
+    "name": "Gabardina · Arena",
+    "hex": "#C9B79A"
+  }
+]

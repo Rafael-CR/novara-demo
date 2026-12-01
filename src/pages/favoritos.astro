@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+---
+
+<BaseLayout title="Favoritos" description="Tus piezas favoritas guardadas en este navegador." noindex>
+  <PageHeader title="Favoritos" text="Tus piezas guardadas. Se conservan en este navegador y dispositivo, sin necesidad de crear una cuenta." crumbs={[{ label: 'Favoritos' }]} />
+  <section class="section section--tight">
+    <div class="container" data-favorites-page>
+      <div class="skeleton-list" data-loading><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/favorites-page';
+  </script>
+</BaseLayout>

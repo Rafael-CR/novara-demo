@@ -1,0 +1,63 @@
+---
+/** Campos de cita (tipo, modalidad, fecha, horario, evento). Solo se agregan al mensaje de WhatsApp; no se guardan. */
+import { storeConfig } from '../../config/store.config';
+interface Props {
+  idPrefix: string;
+}
+const { idPrefix: id } = Astro.props;
+const a = storeConfig.appointments;
+---
+
+{
+  a && (
+    <div class="form-grid">
+      <div class="field">
+        <label for={`${id}-type`}>Tipo de cita</label>
+        <select id={`${id}-type`} class="select" name="appointmentType">
+          {a.types.map((t) => (
+            <option value={t}>{t}</option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-mode`}>Modalidad</label>
+        <select id={`${id}-mode`} class="select" name="modality">
+          {a.modalities.map((m) => (
+            <option value={m}>{m}</option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-date`}>Fecha preferida</label>
+        <input id={`${id}-date`} class="input" type="date" name="date" data-min-days={a.minDaysAhead} aria-describedby={`${id}-date-hint`} />
+        <span class="field__hint" id={`${id}-date-hint`}>
+          La confirmamos según disponibilidad.
+        </span>
+      </div>
+      <div class="field">
+        <label for={`${id}-slot`}>Horario</label>
+        <select id={`${id}-slot`} class="select" name="slot">
+          <option value="">Sin preferencia</option>
+          {a.slots.map((s) => (
+            <option value={s}>{s}</option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-event`}>Fecha de tu evento (opcional)</label>
+        <input id={`${id}-event`} class="input" type="date" name="eventDate" />
+      </div>
+      <div class="field">
+        <label for={`${id}-name`}>Nombre</label>
+        <input id={`${id}-name`} class="input" name="name" autocomplete="given-name" maxlength="60" />
+      </div>
+      <div class="field field--full">
+        <label for={`${id}-notes`}>Cuéntanos sobre la pieza o la ocasión</label>
+        <textarea id={`${id}-notes`} class="textarea" name="notes" maxlength="300" aria-describedby={`${id}-notes-count`} />
+        <span class="field__hint" id={`${id}-notes-count`} data-notes-count>
+          0 / 300
+        </span>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,167 @@
+---
+/**
+ * Listado de productos con filtros combinables, ordenamiento y búsqueda (en el navegador).
+ * El HTML se genera completo en el build (bueno para SEO y sin JS); el script solo
+ * oculta/reordena tarjetas según los filtros, que se reflejan en la URL.
+ */
+import Icon from '../ui/Icon.astro';
+import ProductGrid from './ProductGrid.astro';
+import { getCategories, getProductsLite, sortSizes, type Product } from '../../lib/catalog';
+import { fromPrice } from '../../lib/price';
+import { storeConfig } from '../../config/store.config';
+import { SORT_OPTIONS, sortProducts } from '../../lib/filters';
+import { url } from '../../lib/url';
+
+interface Props {
+  products: Product[];
+  /** Oculta el filtro de categoría (páginas de categoría). */
+  hideCategoryFilter?: boolean;
+  showSearch?: boolean;
+  emptyText?: string;
+}
+const { products, hideCategoryFilter = false, showSearch = false, emptyText = `No encontramos ${storeConfig.labels.items} con esos filtros.` } = Astro.props;
+
+const allLite = new Map((await getProductsLite()).map((l) => [l.id, l]));
+const lites = products.map((p) => allLite.get(p.id)!);
+const sorted = sortProducts(lites, 'featured');
+const ordered = sorted.map((l) => products.find((p) => p.id === l.id)!);
+
+const categoryIds = new Set(lites.map((l) => l.category));
+const categories = (await getCategories()).filter((c) => categoryIds.has(c.id));
+const sizes = sortSizes([...new Set(lites.flatMap((l) => l.sizes))]);
+const colorMap = new Map(lites.flatMap((l) => l.colors.map((c) => [c.id, c] as const)));
+const colors = [...colorMap.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+const prices = lites.map((l) => fromPrice(l).current);
+const groups = new Set(storeConfig.catalog.filters);
+const L = storeConfig.labels;
+const minPrice = Math.floor(Math.min(...prices, 0) / 50) * 50;
+const maxPrice = Math.ceil(Math.max(...prices, 0) / 50) * 50;
+---
+
+<div class="listing" data-listing>
+  <script type="application/json" id="listing-data" set:html={JSON.stringify(lites)} />
+
+  <div class="listing__toolbar">
+    <button type="button" class="btn btn--outline btn--sm listing__filter-btn" data-filters-open aria-controls="filters-panel" aria-expanded="false">
+      <Icon name="filter" size={18} /> Filtrar <span class="listing__fcount" data-filter-count hidden></span>
+    </button>
+    <p class="listing__count" aria-live="polite" data-result-count>{products.length} {L.items}</p>
+    <div class="listing__sort">
+      <label for="sort-select">Ordenar por</label>
+      <select id="sort-select" class="select" data-sort>
+        {SORT_OPTIONS.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="listing__layout">
+    <aside class="filters" id="filters-panel" aria-labelledby="filters-title" data-filters-panel>
+      <div class="filters__head">
+        <h2 id="filters-title" class="filters__title">Filtros</h2>
+        <button type="button" class="icon-btn filters__close" data-filters-close aria-label="Cerrar filtros"><Icon name="close" /></button>
+      </div>
+      <form class="filters__form" data-filters-form>
+        {
+          showSearch && (
+            <div class="filters__group">
+              <label for="filter-q" class="filters__label">
+                Buscar
+              </label>
+              <input id="filter-q" class="input" type="search" name="q" maxlength="80" placeholder="Nombre, categoría, color…" autocomplete="off" />
+            </div>
+          )
+        }
+        {
+          groups.has('category') && !hideCategoryFilter && categories.length > 1 && (
+            <fieldset class="filters__group">
+              <legend class="filters__label">Categoría</legend>
+              {categories.map((c) => (
+                <label class="check">
+                  <input type="checkbox" name="cat" value={c.id} /> {c.data.name}
+                  <span class="muted small">({lites.filter((l) => l.category === c.id).length})</span>
+                </label>
+              ))}
+            </fieldset>
+          )
+        }
+        {
+          groups.has('size') && (
+            <fieldset class="filters__group">
+              <legend class="filters__label">{L.size}</legend>
+              <div class="chips">
+                {sizes.map((s) => (
+                  <label class="chip">
+                    <input type="checkbox" name="talla" value={s} />
+                    <span>{s}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )
+        }
+        {
+          groups.has('color') && (
+            <fieldset class="filters__group">
+              <legend class="filters__label">{L.color}</legend>
+              <div class:list={['color-opts', { 'color-opts--list': colors.some((c) => c.name.length > 14) }]}>
+                {colors.map((c) => (
+                  <label class="color-opt">
+                    <input type="checkbox" name="color" value={c.id} />
+                    <span class="swatch swatch--lg" style={`--swatch:${c.hex}`} />
+                    <span class="color-opt__name">{c.name}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )
+        }
+        <fieldset class="filters__group" hidden={!groups.has('price')}>
+          <legend class="filters__label">Precio (MXN)</legend>
+          <div class="price-range">
+            <div class="field">
+              <label for="f-min" class="small">Mínimo</label>
+              <input id="f-min" class="input" type="number" inputmode="numeric" name="min" min="0" step="50" placeholder={String(minPrice)} />
+            </div>
+            <div class="field">
+              <label for="f-max" class="small">Máximo</label>
+              <input id="f-max" class="input" type="number" inputmode="numeric" name="max" min="0" step="50" placeholder={String(maxPrice)} />
+            </div>
+          </div>
+          <p class="field__error" data-price-error hidden>El precio mínimo no puede ser mayor que el máximo.</p>
+        </fieldset>
+        <fieldset class="filters__group">
+          <legend class="filters__label">Mostrar</legend>
+          <label class="check" hidden={!groups.has('availability')}><input type="checkbox" name="disp" value="1" /> Solo disponibles</label>
+          <label class="check" hidden={!groups.has('new')}><input type="checkbox" name="nuevo" value="1" /> Novedades</label>
+          <label class="check" hidden={!groups.has('sale')}><input type="checkbox" name="oferta" value="1" /> En oferta</label>
+        </fieldset>
+        <div class="filters__actions">
+          <button type="reset" class="btn btn--outline btn--block" data-filters-reset>Restablecer filtros</button>
+          <button type="button" class="btn btn--primary btn--block filters__apply" data-filters-close>
+            Ver <span data-apply-count>{products.length}</span> {L.items}
+          </button>
+        </div>
+      </form>
+    </aside>
+    <div class="filters-backdrop" data-filters-close hidden></div>
+
+    <div class="listing__results">
+      <h2 class="visually-hidden">{L.items[0]!.toUpperCase() + L.items.slice(1)}</h2>
+      <ul class="active-chips" role="list" data-active-chips aria-label="Filtros activos"></ul>
+      <ProductGrid products={ordered} eagerCount={4} />
+      <div class="empty-state" data-empty hidden>
+        <Icon name="search" size={40} />
+        <p class="empty-state__title">Sin resultados</p>
+        <p data-empty-text>{emptyText}</p>
+        <div class="empty-state__actions">
+          <button type="button" class="btn btn--outline" data-filters-reset>Restablecer filtros</button>
+          <a href={url('/catalogo/')} class="btn btn--primary">Ver todo el catálogo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/catalog-ui';
+</script>

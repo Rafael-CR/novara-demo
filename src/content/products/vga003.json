@@ -1,0 +1,70 @@
+{
+  "sku": "VGA003",
+  "slug": "vestido-isadora",
+  "name": "Vestido Isadora",
+  "shortDescription": "Vestido sirena de manga larga en crepé.",
+  "description": "Silueta sirena en crepé pesado, manga larga ajustada y abertura posterior para facilitar el movimiento. Dramático y elegante.",
+  "category": "vestidos-de-gala",
+  "collections": [
+    "noche"
+  ],
+  "price": 15900,
+  "priceByColor": {},
+  "images": [
+    {
+      "src": "products/vga003-1.webp",
+      "alt": "Vestido Isadora, vista principal",
+      "view": "front"
+    },
+    {
+      "src": "products/vga003-2.webp",
+      "alt": "Vestido Isadora, vista posterior",
+      "view": "back"
+    },
+    {
+      "src": "products/vga003-detail.webp",
+      "alt": "Detalle de tela y acabados de Vestido Isadora",
+      "view": "detail"
+    }
+  ],
+  "colors": [
+    "crepe-rojo",
+    "crepe-negro"
+  ],
+  "sizes": [
+    "A la medida",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "availability": "available",
+  "variants": [],
+  "materials": [
+    "Crepé de seda pesado",
+    "Forro de seda",
+    "Entretela de crin en el bajo"
+  ],
+  "features": [
+    "Corte sirena",
+    "Manga larga ajustada",
+    "Abertura posterior"
+  ],
+  "care": [
+    "Lavado en seco únicamente",
+    "Guardar en funda de tela",
+    "Planchar al vapor a baja temperatura"
+  ],
+  "tags": [
+    "gala",
+    "sirena",
+    "manga larga",
+    "etiqueta"
+  ],
+  "featured": false,
+  "isNew": true,
+  "active": true,
+  "paymentLink": "https://mpago.la/demo-anticipo-vga003",
+  "createdAt": "2026-11-18"
+}

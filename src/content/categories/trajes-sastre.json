@@ -1,0 +1,7 @@
+{
+  "name": "Trajes sastre",
+  "description": "Sastrería femenina en lanas frías y linos, de dos y tres piezas.",
+  "image": "categories/trajes-sastre.webp",
+  "order": 3,
+  "sizeGuide": "dama"
+}

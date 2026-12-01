@@ -1,0 +1,19 @@
+---
+import Icon from '../ui/Icon.astro';
+import { storeConfig } from '../../config/store.config';
+import { IS_DEMO } from '../../config/env';
+import { whatsappLink } from '../../lib/whatsapp';
+
+const href = whatsappLink(storeConfig.contact.whatsapp, `Hola, me gustaría recibir información y agendar una cita en ${storeConfig.brand.legalName}.`);
+---
+
+<a
+  href={IS_DEMO ? '#' : href}
+  class="wa-fab"
+  data-wa-contact={IS_DEMO ? 'demo' : 'real'}
+  target={IS_DEMO ? undefined : '_blank'}
+  rel={IS_DEMO ? undefined : 'noopener noreferrer'}
+  aria-label={IS_DEMO ? 'Contactar por WhatsApp (simulación)' : 'Contactar por WhatsApp (se abre en otra pestaña)'}
+>
+  <Icon name="whatsapp" size={28} />
+</a>

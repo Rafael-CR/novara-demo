@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import AppointmentFields from '../components/cart/AppointmentFields.astro';
+import { storeConfig } from '../config/store.config';
+import { IS_DEMO } from '../config/env';
+import { renderPaymentLinks } from '../lib/features';
+import { url } from '../lib/url';
+
+const L = storeConfig.labels;
+const dep = storeConfig.pricing.depositPercent;
+---
+
+<BaseLayout title={L.checkout} description="Revisa tu selección y envía tu solicitud por WhatsApp." noindex>
+  <PageHeader
+    title={L.checkout}
+    text="Revisa las piezas elegidas, indícanos cuándo te gustaría tu cita y envía la solicitud por WhatsApp. Te confirmamos presupuesto y horario."
+    crumbs={[{ label: L.cart, href: url('/carrito/') }, { label: L.checkout }]}
+  />
+  <section class="section section--tight">
+    <div class="container checkout" data-checkout>
+      <div class="checkout__main">
+        <ol class="steps" role="list" aria-label="Cómo funciona">
+          <li><span>1</span> Envía tu solicitud</li>
+          <li><span>2</span> Confirmamos presupuesto y cita</li>
+          <li class="pkg-1-only"><span>3</span> Toma de medidas y confección</li>
+          {renderPaymentLinks && <li class="pkg-2-only"><span>3</span> Apartas con anticipo{dep != null ? ` (${dep} %)` : ''}</li>}
+        </ol>
+
+        <form class="checkout__form" data-checkout-form novalidate>
+          <h2 class="checkout__title">Tu cita <span class="muted small">(opcional)</span></h2>
+          <p class="small muted">Estos datos solo se agregan al mensaje de WhatsApp; no se guardan en este sitio.</p>
+          <AppointmentFields idPrefix="c" />
+          <p class="field__error" data-form-error hidden></p>
+        </form>
+
+        {IS_DEMO && (
+          <div class="alert alert--demo">
+            <Icon name="info" size={20} />
+            <p>
+              <strong>Demostración:</strong> al enviar se mostrará el mensaje en una ventana de simulación. No se contacta a ningún negocio real.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <aside class="checkout__aside" aria-labelledby="sum-title">
+        <div class="summary-card">
+          <h2 id="sum-title" class="summary-card__title">{L.cart}</h2>
+          <div data-checkout-items>
+            <div class="skeleton-list" data-loading><div class="skeleton"></div></div>
+          </div>
+          <div data-checkout-summary></div>
+          <button type="button" class="btn btn--wa btn--block" data-send-order disabled>
+            <Icon name="whatsapp" size={20} /> {L.sendOrder}
+          </button>
+          {
+            renderPaymentLinks && (
+              <p class="small muted pkg-2-only">
+                <Icon name="lock" size={16} /> Con el presupuesto confirmado te enviamos un link de pago seguro para el anticipo{dep != null ? ` del ${dep} %` : ''}. El saldo se paga en la entrega.
+              </p>
+            )
+          }
+          <a href={url('/carrito/')} class="btn btn--link btn--block">Editar {L.cart.toLowerCase()}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <script>
+    import '../scripts/checkout-ui';
+  </script>
+</BaseLayout>

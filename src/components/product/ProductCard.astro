@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Price from './Price.astro';
+import { toLite, type Product } from '../../lib/catalog';
+import { resolveImage } from '../../lib/images';
+import { isSoldOut } from '../../lib/availability';
+import { isOnSale, discountPercent, fromPrice } from '../../lib/price';
+import { storeConfig } from '../../config/store.config';
+import { features } from '../../lib/features';
+
+interface Props {
+  product: Product;
+  /** Prioridad de carga (primeras tarjetas visibles). */
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { product, eager = false, headingLevel = 'h3' } = Astro.props;
+const lite = await toLite(product);
+const d = product.data;
+const front = d.images.find((i) => i.view === 'front') ?? d.images[0]!;
+const back = d.images.find((i) => i.view === 'back' && (!i.color || i.color === front.color));
+const soldOut = isSoldOut(lite);
+const onSale = isOnSale(lite);
+const Heading = headingLevel;
+const fp = fromPrice(lite);
+const pricePrefix = storeConfig.pricing.mode === 'from' ? 'Desde' : undefined;
+const sizes = '(min-width: 1200px) 300px, (min-width: 768px) 30vw, 46vw';
+---
+
+<article class:list={['card', { 'is-soldout': soldOut }]} data-product-id={product.id}>
+  <div class="card__media">
+    <a href={lite.url} class="card__img-link" tabindex="-1" aria-hidden="true">
+      <Image
+        src={resolveImage(front.src)}
+        alt={front.alt}
+        widths={[320, 480, 640]}
+        sizes={sizes}
+        class="card__img"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        quality={75}
+      />
+      {back && <Image src={resolveImage(back.src)} alt="" widths={[320, 480, 640]} sizes={sizes} class="card__img card__img--alt" loading="lazy" quality={75} />}
+    </a>
+    <ul class="card__badges" role="list">
+      {soldOut && <li class="tag tag--soldout">Agotado</li>}
+      {!soldOut && d.isNew && <li class="tag tag--new">Nuevo</li>}
+      {!soldOut && onSale && <li class="tag tag--sale">Oferta -{discountPercent(lite)}%</li>}
+    </ul>
+    {
+      features.favorites && (
+        <button type="button" class="card__fav icon-btn" data-fav-toggle={product.id} data-fav-name={d.name} aria-pressed="false" aria-label={`Agregar ${d.name} a favoritos`}>
+          <span data-fav-icon>
+            <Icon name="heart" size={20} />
+          </span>
+        </button>
+      )
+    }
+    {
+      !soldOut && (
+        <button type="button" class="card__add icon-btn" data-quick-add={product.id} aria-label={`${storeConfig.labels.addToCart}: ${d.name}`} title={storeConfig.labels.addToCart}>
+          <Icon name="bag" size={19} />
+          <span class="card__add-plus" aria-hidden="true">+</span>
+        </button>
+      )
+    }
+  </div>
+  <div class="card__body">
+    <p class="card__cat">{lite.categoryName}</p>
+    <Heading class="card__title"><a href={lite.url}>{d.name}</a></Heading>
+    <Price price={fp.regular} salePrice={onSale ? fp.current : null} prefix={pricePrefix} />
+    <ul class="swatches swatches--sm" aria-label={`${storeConfig.labels.colorPlural}: ${lite.colors.map((c) => c.name).join(', ')}`}>
+      {lite.colors.map((c) => <li class="swatch" style={`--swatch:${c.hex}`} title={c.name} />)}
+    </ul>
+  </div>
+</article>

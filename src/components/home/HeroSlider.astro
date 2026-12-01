@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { getBanners } from '../../lib/catalog';
+import { resolveImage } from '../../lib/images';
+import { url } from '../../lib/url';
+
+const banners = await getBanners();
+---
+
+<section class="hero" aria-roledescription="carrusel" aria-label="Promociones destacadas" data-hero>
+  <div class="hero__track">
+    {
+      banners.map((b, i) => (
+        <article
+          class:list={['hero__slide', { 'is-active': i === 0 }]}
+          id={`slide-${i}`}
+          aria-roledescription="diapositiva"
+          aria-label={`${i + 1} de ${banners.length}`}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          data-hero-slide
+        >
+          <Image
+            src={resolveImage(b.data.image)}
+            alt={b.data.imageAlt}
+            widths={[640, 960, 1440, 1920]}
+            sizes="100vw"
+            class="hero__img"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            quality={78}
+            style={b.data.focus !== undefined ? `--hero-x: ${b.data.focus}%` : undefined}
+          />
+          <div class="container hero__content">
+            {b.data.eyebrow && <p class="eyebrow hero__eyebrow">{b.data.eyebrow}</p>}
+            {i === 0 ? <h1 class="hero__title">{b.data.title}</h1> : <h2 class="hero__title">{b.data.title}</h2>}
+            <p class="hero__text">{b.data.text}</p>
+            <a href={url(b.data.cta.href)} class="btn btn--primary" tabindex={i === 0 ? undefined : -1}>
+              {b.data.cta.label}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  {
+    banners.length > 1 && (
+      <div class="container hero__controls">
+        <button type="button" class="icon-btn hero__arrow" data-hero-prev aria-label="Diapositiva anterior">
+          <Icon name="chevron-left" />
+        </button>
+        <div class="hero__dots" role="group" aria-label="Elegir diapositiva">
+          {banners.map((b, i) => (
+            <button type="button" class="hero__dot" data-hero-dot={i} aria-label={`Ir a ${b.data.title}`} aria-current={i === 0 ? 'true' : undefined} />
+          ))}
+        </div>
+        <button type="button" class="icon-btn hero__arrow" data-hero-next aria-label="Diapositiva siguiente">
+          <Icon name="chevron-right" />
+        </button>
+        <button type="button" class="icon-btn hero__arrow" data-hero-pause aria-label="Pausar carrusel" aria-pressed="false">
+          <span data-pause-icon>❚❚</span>
+        </button>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-hero-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-hero-pause]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let paused = reduced;
+    let timer: number | undefined;
+
+    const go = (n: number) => {
+      index = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === index;
+        s.classList.toggle('is-active', on);
+        if (on) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', 'true');
+        s.querySelectorAll<HTMLElement>('a').forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+      });
+      dots.forEach((d, i) => (i === index ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    const schedule = () => {
+      window.clearInterval(timer);
+      if (!paused && slides.length > 1) timer = window.setInterval(() => !document.hidden && go(index + 1), 6500);
+    };
+    const setPaused = (p: boolean) => {
+      paused = p;
+      if (pauseBtn) {
+        pauseBtn.setAttribute('aria-pressed', String(p));
+        pauseBtn.setAttribute('aria-label', p ? 'Reproducir carrusel' : 'Pausar carrusel');
+        pauseBtn.querySelector('[data-pause-icon]')!.textContent = p ? '▶' : '❚❚';
+      }
+      schedule();
+    };
+    root.querySelector('[data-hero-prev]')?.addEventListener('click', () => (go(index - 1), schedule()));
+    root.querySelector('[data-hero-next]')?.addEventListener('click', () => (go(index + 1), schedule()));
+    dots.forEach((d, i) => d.addEventListener('click', () => (go(i), schedule())));
+    pauseBtn?.addEventListener('click', () => setPaused(!paused));
+    root.addEventListener('focusin', () => window.clearInterval(timer));
+    root.addEventListener('focusout', schedule);
+    // Gesto de deslizar en móvil
+    let x0: number | null = null;
+    root.addEventListener('touchstart', (e) => (x0 = e.touches[0]!.clientX), { passive: true });
+    root.addEventListener('touchend', (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0]!.clientX - x0;
+      if (Math.abs(dx) > 50) (go(index + (dx < 0 ? 1 : -1)), schedule());
+      x0 = null;
+    });
+    setPaused(paused);
+  }
+</script>

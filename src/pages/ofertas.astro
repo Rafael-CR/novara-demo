@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ProductListing from '../components/product/ProductListing.astro';
+import { getProducts } from '../lib/catalog';
+import { isOnSale } from '../lib/price';
+
+const products = (await getProducts()).filter((p) => isOnSale(p.data));
+---
+
+<BaseLayout title="Ofertas" description="Piezas de muestrario con precio especial, confeccionadas a tu medida.">
+  <PageHeader eyebrow="Piezas de muestrario" title="Ofertas" text="Diseños de temporada con precio especial, también confeccionados a tu medida." crumbs={[{ label: 'Ofertas' }]} />
+  <section class="section section--tight">
+    <div class="container">
+      <ProductListing products={products} emptyText="No hay ofertas con esos filtros." />
+    </div>
+  </section>
+</BaseLayout>
